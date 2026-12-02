@@ -1,0 +1,1301 @@
+{
+"papers": [
+{
+"id": "m1",
+"name": "MTB Mock 1",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q1",
+"q2",
+"q3",
+"q4",
+"q5",
+"q6",
+"q7",
+"q8",
+"q9",
+"q10",
+"q11",
+"q12",
+"q13",
+"q14",
+"q15"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q16",
+"q17",
+"q18",
+"q19",
+"q20",
+"q21",
+"q22",
+"q23",
+"q24",
+"q25",
+"q26",
+"q27",
+"q28",
+"q29",
+"q30"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q31",
+"q32",
+"q33",
+"q34",
+"q35",
+"q36",
+"q37",
+"q38",
+"q39"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q40",
+"q41",
+"q42",
+"q43",
+"q44",
+"q45",
+"q46",
+"q47",
+"q48",
+"q49",
+"q50"
+]
+}
+],
+"note": "MTB 2018 balance"
+},
+{
+"id": "m2",
+"name": "MTB Mock 2",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q51",
+"q52",
+"q53",
+"q54",
+"q55",
+"q56",
+"q57",
+"q58",
+"q59",
+"q60",
+"q61",
+"q62",
+"q63",
+"q64",
+"q65"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q66",
+"q67",
+"q68",
+"q69",
+"q70",
+"q71",
+"q72",
+"q73",
+"q74",
+"q75",
+"q76",
+"q77",
+"q78",
+"q79",
+"q80"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q81",
+"q82",
+"q83",
+"q84",
+"q85",
+"q86",
+"q87",
+"q88",
+"q89"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q90",
+"q91",
+"q92",
+"q93",
+"q94",
+"q95",
+"q96",
+"q97",
+"q98",
+"q99",
+"q100"
+]
+}
+],
+"note": "MTB 2018 balance"
+},
+{
+"id": "m3",
+"name": "MTB Mock 3",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q101",
+"q102",
+"q103",
+"q104",
+"q105",
+"q106",
+"q107",
+"q108",
+"q109",
+"q110",
+"q111",
+"q112",
+"q113",
+"q114",
+"q115"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q116",
+"q117",
+"q118",
+"q119",
+"q120",
+"q121",
+"q122",
+"q123",
+"q124",
+"q125",
+"q126",
+"q127",
+"q128",
+"q129",
+"q130"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q131",
+"q132",
+"q133",
+"q134",
+"q135",
+"q136",
+"q137",
+"q138",
+"q139"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q140",
+"q141",
+"q142",
+"q143",
+"q144",
+"q145",
+"q146",
+"q147",
+"q148",
+"q149",
+"q150"
+]
+}
+],
+"note": "MTB 2018 balance"
+},
+{
+"id": "m4",
+"name": "MTB Mock 4",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q151",
+"q152",
+"q153",
+"q154",
+"q155",
+"q156",
+"q157",
+"q158",
+"q159",
+"q160",
+"q161",
+"q162",
+"q163",
+"q164",
+"q165"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q166",
+"q167",
+"q168",
+"q169",
+"q170",
+"q171",
+"q172",
+"q173",
+"q174",
+"q175",
+"q176",
+"q177",
+"q178",
+"q179",
+"q180"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q181",
+"q182",
+"q183",
+"q184",
+"q185",
+"q186",
+"q187",
+"q188",
+"q189"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q190",
+"q191",
+"q192",
+"q193",
+"q194",
+"q195",
+"q196",
+"q197",
+"q198",
+"q199",
+"q200"
+]
+}
+],
+"note": "MTB 2018 balance"
+},
+{
+"id": "m5",
+"name": "MTB Mock 5",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q201",
+"q202",
+"q203",
+"q204",
+"q205",
+"q206",
+"q207",
+"q208",
+"q209",
+"q210",
+"q211",
+"q212",
+"q213"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q214",
+"q215",
+"q216",
+"q217",
+"q218",
+"q219",
+"q220",
+"q221",
+"q222",
+"q223",
+"q224",
+"q225",
+"q226"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q227",
+"q228",
+"q229",
+"q230",
+"q231",
+"q232"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q233",
+"q234",
+"q235",
+"q236",
+"q237",
+"q238",
+"q239",
+"q240",
+"q241",
+"q242"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q243",
+"q244",
+"q245",
+"q246",
+"q247",
+"q248",
+"q249",
+"q250"
+]
+}
+],
+"note": "With banking and current affairs"
+},
+{
+"id": "m6",
+"name": "MTB Mock 6",
+"group": "mtb",
+"mins": 45,
+"neg": 0,
+"n": 50,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q251",
+"q252",
+"q253",
+"q254",
+"q255",
+"q256",
+"q257",
+"q258",
+"q259",
+"q260",
+"q261",
+"q262",
+"q263"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q264",
+"q265",
+"q266",
+"q267",
+"q268",
+"q269",
+"q270",
+"q271",
+"q272",
+"q273",
+"q274",
+"q275",
+"q276"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q277",
+"q278",
+"q279",
+"q280",
+"q281",
+"q282"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q283",
+"q284",
+"q285",
+"q286",
+"q287",
+"q288",
+"q289",
+"q290",
+"q291",
+"q292"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q293",
+"q294",
+"q295",
+"q296",
+"q297",
+"q298",
+"q299",
+"q300"
+]
+}
+],
+"note": "With banking and current affairs"
+},
+{
+"id": "w",
+"name": "Warm-up",
+"group": "warm",
+"mins": 9,
+"neg": 0,
+"n": 10,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q301",
+"q302"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q303",
+"q304"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q305"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q306"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q307",
+"q308",
+"q309",
+"q310"
+]
+}
+],
+"note": "Ten questions to learn the screen."
+},
+{
+"id": "c1",
+"name": "Other Banks Mock 1",
+"group": "other",
+"mins": 60,
+"neg": 0.25,
+"n": 60,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q311",
+"q312",
+"q313",
+"q314",
+"q315",
+"q316",
+"q317",
+"q318",
+"q319",
+"q320",
+"q321",
+"q322",
+"q323",
+"q324",
+"q325",
+"q326",
+"q327",
+"q328",
+"q329",
+"q330",
+"q331",
+"q332",
+"q333",
+"q334",
+"q335"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q336",
+"q337",
+"q338",
+"q339",
+"q340",
+"q341",
+"q342",
+"q343",
+"q344",
+"q345",
+"q346",
+"q347",
+"q348",
+"q349",
+"q350",
+"q351"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q352",
+"q353",
+"q354",
+"q355"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q356",
+"q357",
+"q358",
+"q359",
+"q360",
+"q361",
+"q362",
+"q363",
+"q364",
+"q365",
+"q366",
+"q367",
+"q368",
+"q369",
+"q370"
+]
+}
+],
+"note": "UCB / City Bank balance"
+},
+{
+"id": "c2",
+"name": "Other Banks Mock 2",
+"group": "other",
+"mins": 60,
+"neg": 0.25,
+"n": 60,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q371",
+"q372",
+"q373",
+"q374",
+"q375",
+"q376",
+"q377",
+"q378",
+"q379",
+"q380",
+"q381",
+"q382",
+"q383",
+"q384",
+"q385",
+"q386",
+"q387",
+"q388",
+"q389",
+"q390",
+"q391",
+"q392",
+"q393",
+"q394",
+"q395"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q396",
+"q397",
+"q398",
+"q399",
+"q400",
+"q401",
+"q402",
+"q403",
+"q404",
+"q405",
+"q406",
+"q407",
+"q408",
+"q409",
+"q410",
+"q411",
+"q412"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q413",
+"q414"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q415"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q416",
+"q417",
+"q418",
+"q419",
+"q420",
+"q421",
+"q422",
+"q423",
+"q424",
+"q425",
+"q426",
+"q427",
+"q428",
+"q429",
+"q430"
+]
+}
+],
+"note": "UCB / City Bank balance"
+},
+{
+"id": "c3",
+"name": "Other Banks Mock 3",
+"group": "other",
+"mins": 60,
+"neg": 0.25,
+"n": 60,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q431",
+"q432",
+"q433",
+"q434",
+"q435",
+"q436",
+"q437",
+"q438",
+"q439",
+"q440",
+"q441",
+"q442",
+"q443",
+"q444",
+"q445",
+"q446",
+"q447",
+"q448",
+"q449",
+"q450",
+"q451",
+"q452",
+"q453",
+"q454",
+"q455"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q456",
+"q457",
+"q458",
+"q459",
+"q460",
+"q461",
+"q462",
+"q463",
+"q464",
+"q465",
+"q466",
+"q467",
+"q468",
+"q469",
+"q470",
+"q471",
+"q472"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q473",
+"q474"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q475"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q476",
+"q477",
+"q478",
+"q479",
+"q480",
+"q481",
+"q482",
+"q483",
+"q484",
+"q485",
+"q486",
+"q487",
+"q488",
+"q489",
+"q490"
+]
+}
+],
+"note": "UCB / City Bank balance"
+},
+{
+"id": "c4",
+"name": "Other Banks Mock 4",
+"group": "other",
+"mins": 60,
+"neg": 0.25,
+"n": 60,
+"secs": [
+{
+"name": "English Language & Communication",
+"ids": [
+"q491",
+"q492",
+"q493",
+"q494",
+"q495",
+"q496",
+"q497",
+"q498",
+"q499",
+"q500",
+"q501",
+"q502",
+"q503",
+"q504",
+"q505",
+"q506",
+"q507",
+"q508",
+"q509",
+"q510",
+"q511",
+"q512",
+"q513",
+"q514",
+"q515"
+]
+},
+{
+"name": "Mathematics & Financial Aptitude",
+"ids": [
+"q516",
+"q517",
+"q518",
+"q519",
+"q520",
+"q521",
+"q522",
+"q523",
+"q524",
+"q525",
+"q526",
+"q527",
+"q528",
+"q529",
+"q530",
+"q531",
+"q532",
+"q533"
+]
+},
+{
+"name": "Intelligent Questions",
+"ids": [
+"q534"
+]
+},
+{
+"name": "Analytical Ability & Critical Reasoning",
+"ids": [
+"q535"
+]
+},
+{
+"name": "Banking & General Knowledge",
+"ids": [
+"q536",
+"q537",
+"q538",
+"q539",
+"q540",
+"q541",
+"q542",
+"q543",
+"q544",
+"q545",
+"q546",
+"q547",
+"q548",
+"q549",
+"q550"
+]
+}
+],
+"note": "UCB / City Bank balance"
+}
+],
+"groups": {
+"rc1": "When a bank sends a customer a paper statement, the cost is small but certain. When it sends an electronic one, the cost is close to zero, but so is the chance that the customer reads it. A study of several banks found that customers who moved to electronic statements noticed errors in their accounts later than those who kept paper. The researchers did not conclude that paper is better. They suggested that a short alert naming the largest transaction of the month would restore most of the attention that paper had commanded, at almost no cost.",
+"pz0": "Six products U, V, W, X, Y and Z fill six shelves numbered 1 to 6 from left to right, one to a shelf.\n• W is immediately to the left of X.\n• U is not next to V.\n• Z is not on shelf 6.\n• Y is on shelf 1.\n• V is somewhere to the right of X.",
+"pz2": "A bank picks a team of four from Arif, Bina, Chad, Dola, Emon, Faria and Gazi.\n• If Arif is picked, Bina is picked.\n• Chad and Dola cannot both be picked.\n• If Emon is picked, Faria is picked.\n• Exactly one of Bina and Gazi is picked.",
+"rc2": "Birds do not fly simply by pushing down on the air. The upper side of a wing is curved, so air passing above it travels faster and presses less strongly than the air below. This difference in pressure lifts the bird. When a bird raises the front edge of its wing, lift increases up to a point. Beyond that point the smooth flow breaks up and the bird stalls. Some birds have a small feathered edge at the front of the wing that keeps the flow smooth, so they can fly slowly at a steep angle without falling.",
+"pz8": "Six branches, Banani, Chawkbazar, Dhanmondi, Gulshan, Mirpur and Uttara, are ranked 1 (best) to 6 by deposits, with no ties.\n• Gulshan ranks above Banani.\n• Banani ranks above Uttara.\n• Mirpur is exactly one rank below Uttara.\n• Dhanmondi is ranked 2.\n• Chawkbazar is not last.",
+"pz4": "Six valves R, S, T, U, V and W on a pipe are each either open or closed.\n• If R is open, S is closed.\n• If T is open, R is open.\n• At least one of S and U is open.\n• If U is open, V is closed.\n• Exactly one of V and W is open.",
+"rc3": "Small shops in Dhaka often give credit without any written record. Outsiders see this as risky, yet losses are lower than many banks report on small loans. The reason is not that shopkeepers choose honest customers. They choose nearby ones. A customer who passes the shop twice a day finds it hard to ignore a debt. Attempts by lenders to copy this by collecting more documents have missed the point. What matters is how often borrower and lender meet, not how much the lender knows on paper.",
+"pz6": "Six departments, Cards, Deposits, HR, IT, Loans and Treasury, occupy floors 1 to 6, one to a floor. Floor 1 is the lowest.\n• Loans is exactly two floors above Deposits.\n• IT is on floor 1 or floor 6.\n• Cards is directly above HR.\n• Treasury is above Deposits.",
+"pz3": "Six officers P, Q, R, S, T and U sit evenly spaced around a round table, facing the centre.\n• P sits opposite Q.\n• R sits next to P.\n• S sits next to R.\n• T does not sit next to S.\n• T sits next to Q.",
+"rc4": "In 1960 most managers believed that longer hours meant more output. Factory records from that time tell a different story. Output per hour was steady up to about fifty hours a week and then fell so sharply that the last ten hours of a seventy-hour week produced almost nothing. Managers did not notice because they measured weekly output, which rose slightly, and not the cost of mistakes, which appeared weeks later in returned goods. The lesson is less about hours than about what is measured.",
+"pz1": "Six candidates, Farah, Golam, Hasan, Ivy, Jamil and Kabir, are interviewed one at a time, first to sixth.\n• Farah is interviewed immediately before Golam.\n• Hasan is interviewed some time after Ivy.\n• Jamil is third.\n• Kabir is neither first nor last.",
+"pz11": "A committee of three is chosen from managers Ali, Bashir and Chowdhury and officers Das, Elahi and Fahim.\n• At least one manager and one officer are chosen.\n• Ali and Das cannot both serve.\n• If Bashir serves, Elahi serves.\n• Chowdhury and Fahim serve together or not at all.",
+"rc5": "A common method of fighting insects is to spray the same chemical each season. At first nearly all the insects die. The few that live do so because of small differences in their bodies, and they pass these on. After several seasons most of the insects are of the resistant kind. Farmers then use more of the chemical, which speeds the process. Changing the chemical each season works better, because an insect that survives one is usually killed by the next.",
+"pz10": "Five trainees, Nila, Omar, Piya, Rafi and Sumi, each present on a different day, Sunday (1) to Thursday (5).\n• Nila presents before Omar.\n• Piya presents on Tuesday.\n• Rafi and Sumi do not present on consecutive days.\n• Omar does not present on Thursday.",
+"pz7": "Five of seven officers J, K, L, M, N, O and P are chosen for a training course.\n• J and K go together or not at all.\n• L and M cannot both go.\n• N must go.",
+"rc6": "A bank that improves its service does not always gain. If customers cannot tell one bank's service from another's, a costly improvement brings no new business. If they can tell but care more about price, the result is the same. An investment in service should be judged as any other investment is judged, by what it adds compared with what it costs. Managers who treat service as good in itself often discover this only after the money is spent.",
+"pz12": "Six passengers, K, L, M, N, O and P, sit in seats numbered 1 to 6 from left to right.\n• K and L sit at opposite ends.\n• M sits immediately to the right of N.\n• O does not sit next to K.",
+"pz5": "A memo starts at desk A and ends at desk F. No desk handles it twice. The only passes allowed are:\n• A to B or C\n• B to D\n• C to B or E\n• D to C or F\n• E to F",
+"pz9": "Five cars, Red, Blue, Green, White and Black, are parked in bays numbered 1 to 5 from left to right.\n• White is in an end bay.\n• Red is next to Blue.\n• Green is not next to White.\n• Black is somewhere to the right of Green.",
+"rc7": "Maps of the delta go out of date quickly. A river bank that is firm ground in one year may be open water in the next, and new land called a char appears elsewhere. Families who lose land on one bank often have a claim to new land on the other, but proving it is slow. Satellite images have shortened some disputes from years to weeks."
+},
+"types": {
+"m_eq": {
+"name": "Word equations",
+"t": 60,
+"spot": "Prices, tanks, notes, heads and legs. Two unknowns and a total.",
+"how": "Name the smaller unknown. Write the total in terms of it. Solve, then read the question again before choosing.",
+"trap": "The other unknown is always among the options.",
+"skip": "If two lines of working do not give one equation, mark it and move on."
+},
+"m_idx": {
+"name": "Indices and identities",
+"t": 45,
+"spot": "Powers with related bases, x + 1/x, or sums and differences squared.",
+"how": "Write every power in the same base, or use a² - b² = (a - b)(a + b) and (x + 1/x)² = x² + 2 + 1/x².",
+"trap": "Forgetting the middle term 2.",
+"skip": "If no identity fits in 20 seconds, try putting the options in."
+},
+"m_ineq": {
+"name": "Inequalities and operations",
+"t": 50,
+"spot": "Signs, ≥ or a made-up symbol.",
+"how": "Test small numbers such as 2, 1 and -1. For a symbol, copy the rule and replace letters in order.",
+"trap": "Multiplying by a negative flips the sign. Order matters in made-up operations.",
+"skip": "Skip if it needs more than three test cases."
+},
+"m_seq": {
+"name": "Sequences and consecutive numbers",
+"t": 50,
+"spot": "Equal steps, an nth term, or consecutive integers.",
+"how": "Find the middle first: the average of equal steps is the middle term. nth term = first + (n - 1) x gap.",
+"trap": "Using n steps instead of n - 1.",
+"skip": "Rarely worth skipping."
+},
+"m_pct": {
+"name": "Percentage",
+"t": 50,
+"spot": "A change, a share, or 'of the remainder'.",
+"how": "Use multipliers: up 20% is x1.2, down 15% is x0.85. Ask 'percent of what?' each time.",
+"trap": "Adding or averaging percentages that have different bases.",
+"skip": "Skip only if three or more changes are chained with awkward numbers."
+},
+"m_pl": {
+"name": "Profit, loss and discount",
+"t": 55,
+"spot": "Cost, marked price, selling price.",
+"how": "Take cost as 100. Follow the price through each step, then read the profit off.",
+"trap": "Discount is on marked price. Profit is on cost.",
+"skip": "Skip if the cost is hidden behind two unknowns."
+},
+"m_int": {
+"name": "Simple and compound interest",
+"t": 60,
+"spot": "Principal, rate, years, 'becomes n times'.",
+"how": "For simple interest, work with the interest, not the amount. For two years of compound, the extra is the interest on the first year's interest.",
+"trap": "Scaling the amount instead of the interest. Using the yearly rate for half-years.",
+"skip": "Skip long compounding with no shortcut."
+},
+"m_rem": {
+"name": "Remainders, digits and divisibility",
+"t": 60,
+"spot": "Large powers, 'leaves remainder', digit sums.",
+"how": "Look for a repeating cycle, or use the smallest example that fits the rules.",
+"trap": "Stopping at a number outside the range given.",
+"skip": "Skip if the cycle is longer than six."
+},
+"m_parity": {
+"name": "Odd and even",
+"t": 30,
+"spot": "'Must be odd' or 'must be even'.",
+"how": "Try 1 and 2. Odd x odd is odd. Anything x even is even.",
+"trap": "Testing only one case.",
+"skip": "Do not skip. It is fast."
+},
+"m_lcm": {
+"name": "LCM and HCF",
+"t": 50,
+"spot": "Bells, buses, equal pieces, same remainder.",
+"how": "Meeting again means LCM. Cutting into equal pieces means HCF. Same remainder means LCM plus it.",
+"trap": "Adding the numbers.",
+"skip": "Rarely worth skipping."
+},
+"m_frac": {
+"name": "Fraction mistakes",
+"t": 60,
+"spot": "Divided instead of multiplied.",
+"how": "Write both results as x times a fraction, subtract, and set equal to the gap.",
+"trap": "Choosing the wrong or right result instead of the number.",
+"skip": "Skip if the fractions are unfriendly and time is short. Try options instead."
+},
+"m_avg": {
+"name": "Averages",
+"t": 50,
+"spot": "Joiners, leavers, run rates, mixed rates.",
+"how": "Turn every average into a total. Add or subtract totals. Divide at the end.",
+"trap": "Averaging averages when the groups differ in size.",
+"skip": "Do not skip. Totals always work."
+},
+"m_stat": {
+"name": "Mean, median and extremes",
+"t": 50,
+"spot": "A small list, or 'greatest possible'.",
+"how": "Sort before finding a median. To make one number as large as possible, make the rest as small as the rules allow.",
+"trap": "Forgetting to sort, or repeating numbers that must differ.",
+"skip": "Rarely worth skipping."
+},
+"m_age": {
+"name": "Ages",
+"t": 55,
+"spot": "Times as old, ratio now and later.",
+"how": "Let the younger be s. Add the same years to both sides.",
+"trap": "Giving the younger person's age or the future age.",
+"skip": "Try the options if the equation is slow."
+},
+"m_geo": {
+"name": "Area, perimeter and triangles",
+"t": 60,
+"spot": "Rectangles, paths, circles, squares.",
+"how": "Sketch it. Work out the whole, then subtract. For a path on the outside, add the width twice.",
+"trap": "Adding the width once, or using diameter as radius.",
+"skip": "Skip if a figure is needed and not given."
+},
+"m_solid": {
+"name": "Solids",
+"t": 55,
+"spot": "Cubes melted, cylinders, longest distance.",
+"how": "Melting keeps volume. The longest distance uses Pythagoras with the diameter and height.",
+"trap": "Adding edges, or using the radius.",
+"skip": "Skip unusual formulas you do not know."
+},
+"m_coord": {
+"name": "Lines and points",
+"t": 45,
+"spot": "Slope, points on a line.",
+"how": "Through the origin, y = slope x. For points on a line, draw it and mark the overlap.",
+"trap": "Mixing up x and y.",
+"skip": "Do not skip."
+},
+"m_speed": {
+"name": "Speed and trains",
+"t": 60,
+"spot": "km/h with seconds, two moving bodies, return trips.",
+"how": "Change km/h to m/s with x 5/18. Opposite directions add speeds. Equal distances: 2ab/(a + b).",
+"trap": "Averaging speeds. Forgetting the train's own length.",
+"skip": "Skip if units are mixed three ways."
+},
+"m_work": {
+"name": "Work and provisions",
+"t": 60,
+"spot": "Days, men, food.",
+"how": "Work in one-day fractions or in man-days. Subtract what is already used.",
+"trap": "Adding days. More people means less time.",
+"skip": "Skip three-group rates if the fractions are messy."
+},
+"m_ratio": {
+"name": "Ratio and partnership",
+"t": 55,
+"spot": "a : b, shares, months invested.",
+"how": "Find one part. For partners, use capital x months. To join ratios, make the common term equal.",
+"trap": "Using capital without months.",
+"skip": "Rarely worth skipping."
+},
+"m_mix": {
+"name": "Mixtures",
+"t": 60,
+"spot": "Solutions, adding water, limited stock.",
+"how": "Keep track of the part that does not change. For two strengths, use the distances from the target.",
+"trap": "Giving the other solution's amount or the final volume.",
+"skip": "Try the options if you cannot set it up in 30 seconds."
+},
+"m_prob": {
+"name": "Probability",
+"t": 45,
+"spot": "Drawn, rolled, chance.",
+"how": "Favourable over total. List the cases if there are few.",
+"trap": "Treating unequal outcomes as equal.",
+"skip": "Skip if it needs more than one conditional step."
+},
+"m_count": {
+"name": "Counting",
+"t": 60,
+"spot": "Committees, arrangements, at least one.",
+"how": "Order does not matter: combinations. 'At least one': total minus none. Repeated letters: divide.",
+"trap": "Counting ordered choices.",
+"skip": "Skip if more than two cases must be added."
+},
+"seat": {
+"name": "Ordering and seating sets",
+"t": 75,
+"spot": "People or things in places with rules.",
+"how": "Draw the slots. Place the fixed rule first, then blocks that stay together. Write every arrangement that survives, then answer all the questions from that list.",
+"trap": "Solving each question from the start. One diagram earns four marks.",
+"skip": "Leave the whole set for last if no rule fixes a place, but never do half of it."
+},
+"team": {
+"name": "Selection sets",
+"t": 70,
+"spot": "Choose some, with if-then rules.",
+"how": "Write each rule with its reverse: if A then B also means no B, no A. Start from the person in most rules.",
+"trap": "Reading 'if' as 'only if'.",
+"skip": "Leave for last if there are more than five rules."
+},
+"route": {
+"name": "Routing sets",
+"t": 60,
+"spot": "Who can pass to whom.",
+"how": "Draw arrows. List every full route before reading the questions.",
+"trap": "Going against an arrow or using a point twice.",
+"skip": "Do not skip. The drawing takes 30 seconds."
+},
+"a_series": {
+"name": "Series and patterns",
+"t": 45,
+"spot": "Numbers or letters with a missing term.",
+"how": "Check gaps, then ratios, then squares and cubes, then two series mixed together. For letters, use positions.",
+"trap": "Repeating the last gap.",
+"skip": "Stop at 45 seconds. Long hunting is the most common time loss here."
+},
+"a_code": {
+"name": "Coding and symbols",
+"t": 45,
+"spot": "A word written another way, or signs swapped.",
+"how": "Write letter positions under both words. Check shift, reversal and swaps. For signs, rewrite the line first.",
+"trap": "Using the pattern from one letter only.",
+"skip": "Skip if two checks fail."
+},
+"a_crit": {
+"name": "Critical reasoning",
+"t": 75,
+"spot": "A short argument with assume, weaken, strengthen or conclude.",
+"how": "Find the conclusion first. Ask what else could explain the facts. Assumption: the link the argument needs. Weaken: another cause.",
+"trap": "Choosing an option that is true but not linked to the conclusion.",
+"skip": "Remove two options, choose, and move on at 75 seconds."
+},
+"a_syl": {
+"name": "Syllogisms",
+"t": 45,
+"spot": "All, some, no.",
+"how": "Draw circles. A conclusion must hold in every drawing.",
+"trap": "'All A are B' does not mean 'all B are A'.",
+"skip": "Do not skip."
+},
+"a_ds": {
+"name": "Data sufficiency",
+"t": 60,
+"spot": "Two statements, and you decide if they are enough.",
+"how": "Test 1 alone, then 2 alone, then both. You do not need the answer itself.",
+"trap": "Using statement 1 while testing statement 2.",
+"skip": "Skip if setting up takes over 30 seconds."
+},
+"a_rel": {
+"name": "Relations, directions and ranking",
+"t": 50,
+"spot": "Family, turns, queues.",
+"how": "Draw a tree, a compass or a line. For a queue: front + back - 1.",
+"trap": "Turning the wrong way, or counting a person twice.",
+"skip": "Do not skip. The drawing solves it."
+},
+"a_misc": {
+"name": "Clocks, days and sets",
+"t": 50,
+"spot": "Clock hands, weekdays, two groups.",
+"how": "Hour hand moves 0.5° a minute. For days, use the remainder on 7. For sets: A + B - both = at least one.",
+"trap": "Forgetting that the hour hand moves.",
+"skip": "Skip if the numbers are not round."
+},
+"e_error": {
+"name": "Error spotting",
+"t": 40,
+"spot": "Four marked parts and one is wrong.",
+"how": "Check in this order: subject and verb, tense, preposition, pronoun, parallel items, word form.",
+"trap": "Trusting what sounds right in speech.",
+"skip": "Choose at 40 seconds. Rereading rarely helps."
+},
+"e_vocab": {
+"name": "Synonyms and antonyms",
+"t": 25,
+"spot": "One word in capitals.",
+"how": "Read whether it says closest or opposite. Use roots and prefixes. Remove look-alike words.",
+"trap": "Choosing a synonym when an antonym is asked.",
+"skip": "If the word is new, remove two and guess only if wrong answers cost nothing."
+},
+"e_analogy": {
+"name": "Analogies",
+"t": 40,
+"spot": "Two pairs with a colon.",
+"how": "Make a short sentence that links the first pair, then use the same sentence on each option.",
+"trap": "Matching the topic instead of the relationship, or reversing the order.",
+"skip": "If your sentence fits two options, make it more exact."
+},
+"e_comp": {
+"name": "Sentence completion",
+"t": 40,
+"spot": "A blank in a sentence.",
+"how": "Find the signal word (although, because, unlike, so). Guess your own word before reading the options.",
+"trap": "A word that fits the topic but not the logic.",
+"skip": "Choose at 40 seconds."
+},
+"e_gram": {
+"name": "Grammar, prepositions and idioms",
+"t": 30,
+"spot": "Correct form, preposition or meaning.",
+"how": "Recall the fixed pairing. For voice and speech, keep the tense and change the pronouns and time words.",
+"trap": "Reading idioms literally.",
+"skip": "You know it or you do not. Decide in 20 seconds."
+},
+"e_order": {
+"name": "Sentence ordering",
+"t": 50,
+"spot": "P, Q, R, S parts.",
+"how": "Find the part that can open the sentence, then the parts that must touch each other.",
+"trap": "Starting with a part that begins with 'but', 'and' or 'which'.",
+"skip": "Use the options: remove those with an impossible first part."
+},
+"e_rc": {
+"name": "Reading comprehension",
+"t": 55,
+"spot": "A passage with questions.",
+"how": "Read the questions first, then the passage once. Point to the sentence that proves your answer.",
+"trap": "Options that are true in life but not in the passage.",
+"skip": "Do the detail questions first and the inference ones last."
+},
+"g_bank": {
+"name": "Banking and economy",
+"t": 20,
+"spot": "Terms, regulators and instruments.",
+"how": "Recall the definition, then check it against the closest rival term.",
+"trap": "Mixing pairs: CRR and SLR, repo and reverse repo, Murabaha and Mudaraba.",
+"skip": "Know it or leave it. Spend saved time on maths."
+},
+"g_cur": {
+"name": "Current affairs",
+"t": 15,
+"spot": "Rates, people, prizes and recent decisions.",
+"how": "Use the date in the question. Rates and office holders change.",
+"trap": "Giving last year's answer.",
+"skip": "Know it or leave it."
+},
+"g_gen": {
+"name": "General knowledge",
+"t": 15,
+"spot": "Places, dates and bodies.",
+"how": "Recall, then remove options from a different category.",
+"trap": "Adopted versus effective, proclaimed versus observed.",
+"skip": "Know it or leave it."
+},
+"g_ict": {
+"name": "ICT",
+"t": 20,
+"spot": "Shortcuts, storage and security.",
+"how": "Recall the function, not the look of the name.",
+"trap": "Similar short forms.",
+"skip": "Know it or leave it."
+}
+}
+}

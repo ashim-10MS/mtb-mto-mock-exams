@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>MTB MTO Mock Exams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: an OMR answer sheet. The bubble grid is the navigation, the question is the page. */
+:root{--bg:#f3f6f6;--sheet:#fff;--ink:#14242b;--soft:#52666d;--line:#cfdadb;--accent:#0b6b70;--tint:#dcecec;--on:#fff;--good:#1c7a3e;--goodbg:#e0f2e6;--bad:#b3261e;--badbg:#fbe6e4;--warn:#8a5a00;--warnbg:#fbf0d6;
+--head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f191d;--sheet:#172429;--ink:#e6eff0;--soft:#9db1b6;--line:#2f4148;--accent:#5cc3c4;--tint:#1c3a3d;--on:#07191b;--good:#6fd394;--goodbg:#16321f;--bad:#ff9a90;--badbg:#3b1c1a;--warn:#f0c566;--warnbg:#37290c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f191d;--sheet:#172429;--ink:#e6eff0;--soft:#9db1b6;--line:#2f4148;--accent:#5cc3c4;--tint:#1c3a3d;--on:#07191b;--good:#6fd394;--goodbg:#16321f;--bad:#ff9a90;--badbg:#3b1c1a;--warn:#f0c566;--warnbg:#37290c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+#app{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}h2{font-size:23px;font-weight:700}h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:65ch}a{color:var(--accent)}
+button{font:500 15px/1.3 var(--body);color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:9px 15px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.stack{display:grid;gap:28px}.tight{display:grid;gap:10px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.soft{color:var(--soft)}.small{font-size:14px}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plist{display:grid;border-top:1px solid var(--line)}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.pitem>*{min-width:0}.best{min-width:88px;text-align:right}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.plan>div{background:var(--tint);padding:14px 16px;border-radius:6px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.clock{font:600 23px/1 var(--mono);font-variant-numeric:tabular-nums}.clock.low{color:var(--bad)}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:32px;padding-top:20px}
+.sheet{align-self:start;position:sticky;top:78px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:14px;max-height:calc(100vh - 100px);overflow:auto}
+.sec{display:grid;gap:7px;padding-block:8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.bub{width:34px;height:34px;padding:0;border-radius:50%;font:500 12px/1 var(--mono);border:1.5px solid var(--accent);color:var(--accent);background:none;justify-self:center}
+.bub.on{background:var(--accent);color:var(--on)}.bub.mk{border-color:var(--warn);color:var(--warn);border-style:dashed;border-width:2px}.bub.on.mk{background:var(--warn);color:var(--bg)}.bub.cur{outline:2px solid var(--ink);outline-offset:2px}
+.ctx{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:14px 16px;white-space:pre-line;font-size:15px;max-height:290px;overflow:auto}
+.q{font-size:18.5px;font-weight:500;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}.q u{text-decoration-thickness:2px;text-underline-offset:3px}
+.opts{display:grid;gap:8px}.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--sheet);padding:11px 14px;font-weight:400;font-size:16px;overflow-wrap:anywhere}
+.opt i{font:600 13px/27px var(--mono);width:30px;height:30px;text-align:center;border:1.5px solid var(--accent);color:var(--accent);border-radius:50%}
+.opt.on{border-color:var(--accent);background:var(--tint)}.opt.on i{background:var(--accent);color:var(--on)}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}.opt.ok i{border-color:var(--good);background:var(--good);color:var(--bg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no i{border-color:var(--bad);background:var(--bad);color:var(--bg)}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:16px}
+.dialog{background:var(--warnbg);color:var(--ink);border-radius:6px;padding:14px 16px}
+.score{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:end}.score b{font:700 44px/1 var(--head);font-variant-numeric:tabular-nums}.score div{display:grid;gap:4px}
+.score .m{font-size:26px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-weight:500;color:var(--soft);font-size:13.5px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.meter{height:9px;border-radius:5px;background:var(--tint);min-width:80px;overflow:hidden}.meter span{display:block;height:100%;background:var(--accent)}
+.card{display:grid;gap:13px;padding-block:22px;border-bottom:1px solid var(--line)}
+.chip{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint)}.chip.no{background:var(--badbg);color:var(--bad)}.chip.ok{background:var(--goodbg);color:var(--good)}.chip.sk{background:var(--warnbg);color:var(--warn)}
+.sol{display:grid;gap:13px}.sol ol{margin:4px 0 0;padding-left:20px;display:grid;gap:3px}.why{color:var(--bad)}
+.str{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;background:var(--tint);border-radius:6px;padding:14px 16px;font-size:15px}.str h3{grid-column:1/-1}.str b{display:block;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding-block:10px}summary{cursor:pointer;font-weight:500}
+details .str{margin-top:10px}
+@media (max-width:800px){.exam{grid-template-columns:minmax(0,1fr);gap:22px}.sheet{position:static;max-height:none}.str{grid-template-columns:minmax(0,1fr)}.pitem{grid-template-columns:minmax(0,1fr) auto}.best{grid-column:1;grid-row:2;text-align:left}.pitem button{grid-row:1/3;grid-column:2}}
+@media (prefers-reduced-motion:no-preference){.opt,.bub{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<div id="app"><p>Loading the question bank…</p></div>
+<script>
+(async()=>{
+const app=document.getElementById('app');
+let QS,META;
+try{const [a,b]=await Promise.all([fetch('questions.json'),fetch('meta.json')]);if(!a.ok||!b.ok)throw 0;QS=Object.fromEntries((await a.json()).map(q=>[q.id,q]));META=await b.json()}
+catch(e){app.innerHTML='<p>The question bank did not load. Check your connection and reload the page.</p>';return}
+const T=META.types,P=Object.fromEntries(META.papers.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qh=s=>esc(s).replace(/\(([A-D])\) \{(.*?)\}/g,'<span class="mono">($1)</span> <u>$2</u>');
+let mem={};
+const get=(k,d)=>{try{const v=localStorage.getItem('mto_'+k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}};
+const put=(k,v)=>{mem[k]=v;try{localStorage.setItem('mto_'+k,JSON.stringify(v))}catch(e){}};
+const ids=p=>p.secs.flatMap(s=>s.ids),fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const L='ABCD';let tick=null,keyh=null;
+const clear=()=>{clearInterval(tick);tick=null;if(keyh)removeEventListener('keydown',keyh);keyh=null;scrollTo(0,0)};
+function grade(p,ans){let r=0,w=0,s=0;ids(p).forEach(i=>{const a=ans[i];if(a==null)s++;else if(a===QS[i].k)r++;else w++});return{r,w,s,n:p.n,net:r-w*.25}}
+const num=x=>Number.isInteger(x)?x:x.toFixed(2);
+function strat(t){const x=T[t];return `<div class="str"><h3>Strategy: ${x.name} <span class="soft small">(aim for ${x.t} s)</span></h3><div><b>How to recognise it</b>${esc(x.spot)}</div><div><b>How to approach it</b>${esc(x.how)}</div><div><b>The usual trap</b>${esc(x.trap)}</div><div><b>When to skip</b>${esc(x.skip)}</div></div>`}
+
+function home(){clear();
+ const cur=get('live',null),hist=get('hist',[]),mis=get('miss',[]);
+ const item=p=>{const h=hist.filter(x=>x.p===p.id);const b=h.length?Math.max(...h.map(x=>x.r)):null;return `<div class="pitem"><div><b>${p.name}</b><div class="soft small">${p.note} · ${p.n} questions · ${p.mins} minutes${p.neg?' · −0.25':''}</div></div><div class="best mono small">${b==null?'<span class="soft">Not tried</span>':'Best '+b+'/'+p.n}</div><button data-p="${p.id}" id="start-${p.id}">${h.length?'Retake':'Start'}</button></div>`};
+ const list=g=>`<div class="plist">${META.papers.filter(p=>p.group===g).map(item).join('')}</div>`;
+ app.innerHTML=`<div class="stack"><header class="tight"><h1>MTB MTO Mock Exams</h1><p>Timed practice for the Mutual Trust Bank online test on 5 December 2026. Every mistake comes back with its working and a way to handle that question type.</p></header>
+ ${cur&&P[cur.p]?`<div class="dialog row sp"><span>You left <b>${P[cur.p].name}</b> unfinished. Its clock is still running.</span><button class="pri" id="resume">Continue</button></div>`:''}
+ <section class="tight"><h2>Until Saturday</h2><div class="plan"><div><b>Wed 2 Dec</b><br>Warm-up, then Mock 1. Review every mistake.</div><div><b>Thu 3 Dec</b><br>Mocks 2, 3 and 4 with a break between. Redo your mistakes.</div><div><b>Fri 4 Dec</b><br>Mocks 5 and 6 for banking and current affairs. Stop early and sleep.</div><div><b>Sat 5 Dec</b><br>Test your laptop and internet. Keep rough paper ready.</div></div></section>
+ <section class="tight"><h2>MTB online test</h2><p class="soft small">45 minutes. 50 questions, balanced like MTB's 2018 paper. MTB has not published its question count, so treat 50 as the working figure.</p>${list('mtb')}</section>
+ <section class="tight"><h2>Warm-up</h2>${list('warm')}</section>
+ <section class="tight"><h2>Other private banks</h2><p class="soft small">Heavier on vocabulary, grammar and general knowledge, like the UCB 2017 and City Bank 2018 papers.</p>${list('other')}</section>
+ <section class="tight"><h2>Your mistakes</h2><div class="row sp"><p>${mis.length?`${mis.length} question${mis.length>1?'s':''} to fix. A question leaves this list when you get it right.`:'Questions you miss will collect here for untimed practice.'}</p><button id="drill" ${mis.length?'':'disabled'}>Practise mistakes</button></div></section>
+ <section class="row"><button id="guide">Strategy for every question type</button><button id="about">How these papers were made</button></section></div>`;
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>brief(P[b.dataset.p]));
+ if(cur&&P[cur.p])document.getElementById('resume').onclick=()=>exam(cur);
+ document.getElementById('drill').onclick=drill;document.getElementById('guide').onclick=guide;document.getElementById('about').onclick=about}
+
+function brief(p){clear();const cur=get('live',null);
+ app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><h1>${p.name}</h1><div class="tbl"><table><tr><th>Section</th><th class="n">Questions</th></tr>${p.secs.map(s=>`<tr><td>${s.name}</td><td class="n">${s.ids.length}</td></tr>`).join('')}<tr><td><b>Total, in ${p.mins} minutes</b></td><td class="n"><b>${p.n}</b></td></tr></table></div>
+ <div class="tight"><p>You have about <b>${Math.round(p.mins*60/p.n)} seconds</b> a question. Go through once taking the quick marks, mark the slow ones, then come back.</p><p>${p.neg?'Each wrong answer costs 0.25.':'MTB has not said whether wrong answers cost marks. Your result shows the score both ways. Follow the instructions in your own invitation.'}</p><p class="soft">Keys: A to D or 1 to 4 answer, arrows move, M marks. The clock keeps running if you leave the page.</p>${cur?'<p class="why">Starting this discards your unfinished paper.</p>':''}</div><div><button class="pri" id="go">Start the clock</button></div></div>`;
+ document.getElementById('back').onclick=home;
+ document.getElementById('go').onclick=()=>{const l={p:p.id,end:Date.now()+p.mins*60000,ans:{},mk:{},t:{},at:0};put('live',l);exam(l)}}
+
+function exam(live){clear();const p=P[live.p],all=ids(p);let since=Date.now(),ask=false;
+ const left=()=>(live.end-Date.now())/1000;
+ const bank=()=>{const n=Math.min(Date.now(),live.end);const id=all[live.at];live.t[id]=(live.t[id]||0)+Math.max(0,n-since)/1000;since=Date.now();put('live',live)};
+ const go=i=>{if(i<0||i>=all.length)return;bank();live.at=i;ask=false;draw();scrollTo(0,0)};
+ const finish=()=>{bank();put('live',null);const g=grade(p,live.ans);const used=Math.min(p.mins*60,p.mins*60-left());
+  const h={p:p.id,when:Date.now(),ans:live.ans,t:live.t,used,r:g.r,w:g.w,s:g.s};const hist=get('hist',[]);hist.push(h);put('hist',hist.slice(-40));
+  const m=new Set(get('miss',[]));all.forEach(i=>live.ans[i]===QS[i].k?m.delete(i):m.add(i));put('miss',[...m]);result(h)};
+ function draw(){const id=all[live.at],q=QS[id],sec=p.secs.find(s=>s.ids.includes(id)),un=all.filter(i=>live.ans[i]==null).length;
+  app.innerHTML=`<div class="bar row sp"><div><b>${p.name}</b> <span class="soft small">${sec.name}</span></div><div class="row"><span class="clock" id="clock" role="timer"></span><button class="pri" id="submit">Submit</button></div></div>
+  ${ask?`<div class="dialog row sp" role="alertdialog"><span>Submit now? ${un?un+' unanswered, with '+fmt(left())+' left.':'Every question is answered.'}</span><span class="row"><button id="no">Keep working</button><button class="pri" id="yes">Submit paper</button></span></div>`:''}
+  <div class="exam"><main class="tight" style="gap:18px;align-content:start;min-width:0"><div class="row sp"><span class="mono soft">Question ${live.at+1} of ${all.length}</span><button id="mark" aria-pressed="${!!live.mk[id]}">${live.mk[id]?'Marked for review':'Mark for review'}</button></div>
+  ${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div>
+  <div class="opts">${q.o.map((o,i)=>`<button class="opt ${live.ans[id]===i?'on':''}" data-o="${i}" aria-pressed="${live.ans[id]===i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+  <div class="row sp"><button id="prev" ${live.at?'':'disabled'}>Previous</button><button id="clr" ${live.ans[id]==null?'disabled':''}>Clear answer</button><button class="pri" id="next" ${live.at<all.length-1?'':'disabled'}>Next</button></div></main>
+  <aside class="sheet" aria-label="Answer sheet">${p.secs.map(s=>`<div class="sec"><span class="small soft">${s.name}</span><div class="grid">${s.ids.map(i=>{const k=all.indexOf(i);return `<button class="bub ${live.ans[i]!=null?'on':''} ${live.mk[i]?'mk':''} ${k===live.at?'cur':''}" data-k="${k}" aria-label="Question ${k+1}${live.ans[i]!=null?', answered':''}${live.mk[i]?', marked':''}">${k+1}</button>`}).join('')}</div></div>`).join('')}<p class="small soft">Filled: answered. Dashed: marked for review.</p></aside></div>`;
+  const $=i=>document.getElementById(i);
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{live.ans[id]=+b.dataset.o;bank();draw()});
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+  $('prev').onclick=()=>go(live.at-1);$('next').onclick=()=>go(live.at+1);$('clr').onclick=()=>{delete live.ans[id];bank();draw()};
+  $('mark').onclick=()=>{live.mk[id]?delete live.mk[id]:live.mk[id]=1;bank();draw()};
+  $('submit').onclick=()=>{ask=true;draw();scrollTo(0,0)};if(ask){$('no').onclick=()=>{ask=false;draw()};$('yes').onclick=finish}
+  time()}
+ function time(){const s=left();if(s<=0){clearInterval(tick);finish();return}const c=document.getElementById('clock');if(c){c.textContent=fmt(s);c.classList.toggle('low',s<300)}}
+ keyh=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase(),i='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(k.length===1&&i>=0){live.ans[all[live.at]]=i;bank();draw()}else if(k==='arrowright')go(live.at+1);else if(k==='arrowleft')go(live.at-1);else if(k==='m')document.getElementById('mark').click()};
+ addEventListener('keydown',keyh);
+ if(left()<=0){finish();return}
+ draw();tick=setInterval(time,500)}
+
+function rev(q,a,t){const st=a==null?['sk','Not answered']:a===q.k?['ok','Correct']:['no','Wrong'];
+ return `<article class="card"><div class="row"><span class="chip ${st[0]}">${st[1]}</span><span class="chip">${T[q.type].name}</span>${t!=null?`<span class="small soft mono">${fmt(t)} spent, aim ${fmt(T[q.type].t)}</span>`:''}</div>
+ ${q.g?`<details><summary>Show the ${q.g.startsWith('rc')?'passage':'rules'}</summary><div class="ctx">${esc(META.groups[q.g])}</div></details>`:''}<div class="q">${qh(q.q)}</div>
+ <div class="opts">${q.o.map((o,i)=>`<div class="opt box ${i===q.k?'ok':i===a?'no':''}"><i>${L[i]}</i><span>${esc(o)}</span></div>`).join('')}</div>
+ <div class="sol">${a!=null&&a!==q.k?`<div><h3>Why ${L[a]} is wrong</h3><p class="why">${esc(q.w[a])}</p></div>`:''}<div><h3>Solution: ${L[q.k]}</h3><ol>${q.sol.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div>${a===q.k?'':strat(q.type)}</div></article>`}
+
+function result(h){clear();const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.w;let f=g.w?'no':g.s?'sk':'all';
+ const secs=p.secs.map(s=>{const r=s.ids.filter(i=>h.ans[i]===QS[i].k).length,t=s.ids.reduce((a,i)=>a+(h.t[i]||0),0);return{n:s.name,r,c:s.ids.length,t}});
+ const ty={};all.forEach(i=>{const q=QS[i],x=ty[q.type]=ty[q.type]||{r:0,c:0,t:0};x.c++;x.t+=h.t[i]||0;if(h.ans[i]===q.k)x.r++});
+ const weak=Object.entries(ty).filter(([,x])=>x.r<x.c).sort((a,b)=>(b[1].c-b[1].r)-(a[1].c-a[1].r)).slice(0,6);
+ const slow=all.filter(i=>(h.t[i]||0)>1.5*T[QS[i].type].t),sw=slow.filter(i=>h.ans[i]!==QS[i].k);
+ const head=p.neg?g.net:g.r;
+ const adv=[];if(g.s>p.n*.15)adv.push(`You left ${g.s} blank. Take the quick questions first, then return to the marked ones.`);
+ if(att&&g.w/att>.35)adv.push(`${g.w} of your ${att} answers were wrong. Slow down on the types listed below before adding speed.`);
+ if(sw.length>2)adv.push(`${sw.length} slow questions earned nothing and took ${fmt(sw.reduce((a,i)=>a+h.t[i],0))}. Use the skip rule for those types.`);
+ if(!adv.length)adv.push(g.r===p.n?'Every answer is correct.':'Your pace and accuracy are in balance. Work on the types listed below.');
+ app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><header class="tight"><h1>${p.name}: your result</h1></header>
+ <div class="score"><div><b>${num(head)}<span class="m soft"> / ${p.n}</span></b><span class="soft small">${p.neg?'Score with −0.25':'Score, no negative marking'}</span></div><div><b class="m">${p.neg?g.r:num(g.net)}</b><span class="soft small">${p.neg?'Score without penalty':'Score if −0.25 applies'}</span></div><div><b class="m">${att?Math.round(100*g.r/att):0}%</b><span class="soft small">Accuracy on ${att} answered</span></div><div><b class="m">${fmt(h.used)}</b><span class="soft small">of ${p.mins}:00 used</span></div></div>
+ <p class="row"><span class="chip ok">${g.r} correct</span><span class="chip no">${g.w} wrong</span><span class="chip sk">${g.s} not answered</span></p>
+ <section class="tight"><h2>What to change</h2>${adv.map(a=>`<p>${a}</p>`).join('')}</section>
+ <section class="tight"><h2>By section</h2><div class="tbl"><table><tr><th>Section</th><th class="n">Correct</th><th style="width:30%"></th><th class="n">Time per question</th></tr>${secs.map(s=>`<tr><td>${s.n}</td><td class="n">${s.r}/${s.c}</td><td><div class="meter"><span style="width:${100*s.r/s.c}%"></span></div></td><td class="n">${fmt(s.t/s.c)}</td></tr>`).join('')}</table></div></section>
+ ${weak.length?`<section class="tight"><h2>Types that cost you most</h2><div class="tbl"><table><tr><th>Type</th><th class="n">Correct</th><th class="n">Your pace</th><th class="n">Aim</th></tr>${weak.map(([k,x])=>`<tr><td>${T[k].name}</td><td class="n">${x.r}/${x.c}</td><td class="n">${fmt(x.t/x.c)}</td><td class="n">${fmt(T[k].t)}</td></tr>`).join('')}</table></div></section>`:''}
+ <section><div class="row sp"><h2>Solutions</h2><div class="row tabs" id="tabs"></div></div><div id="rev"></div></section></div>`;
+ document.getElementById('back').onclick=home;
+ const F={no:['Wrong',i=>h.ans[i]!=null&&h.ans[i]!==QS[i].k],sk:['Not answered',i=>h.ans[i]==null],slow:['Slow but correct',i=>h.ans[i]===QS[i].k&&slow.includes(i)],all:['All',()=>true]};
+ const show=()=>{document.getElementById('tabs').innerHTML=Object.entries(F).map(([k,[n,fn]])=>`<button data-f="${k}" aria-pressed="${k===f}">${n} ${all.filter(fn).length}</button>`).join('');
+  const l=all.filter(F[f][1]);document.getElementById('rev').innerHTML=l.length?l.map(i=>rev(QS[i],h.ans[i],h.t[i]||0)).join(''):'<p class="soft" style="padding-block:20px">Nothing here.</p>';
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;show()})};show()}
+
+function drill(){clear();let list=get('miss',[]).filter(i=>QS[i]);let n=0,a=null;
+ const draw=()=>{if(n>=list.length){const m=get('miss',[]).length;app.innerHTML=`<div class="stack"><h1>Practice done</h1><p>${m?m+' still to fix.':'No mistakes left.'}</p><div><button class="pri" id="back">All papers</button></div></div>`;document.getElementById('back').onclick=home;return}
+  const q=QS[list[n]];
+  app.innerHTML=`<div class="stack"><div class="row sp"><button id="back">All papers</button><span class="mono soft">${n+1} of ${list.length}</span></div>${a==null?`<div class="tight" style="gap:18px"><div class="row"><span class="chip">${T[q.type].name}</span></div>${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div></div>`:rev(q,a)+`<div><button class="pri" id="next">Next</button></div>`}</div>`;
+  document.getElementById('back').onclick=home;
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{a=+b.dataset.o;if(a===q.k)put('miss',get('miss',[]).filter(i=>i!==q.id));draw()});
+  if(a!=null)document.getElementById('next').onclick=()=>{n++;a=null;draw();scrollTo(0,0)}};draw()}
+
+function guide(){clear();const G=[['Maths','m_'],['Analytical','a_,seat,team,route'],['English','e_'],['Banking, general knowledge and ICT','g_']];
+ app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><header class="tight"><h1>Strategy</h1><p>Pass one: answer everything you can in under 45 seconds and mark the rest. Pass two: marked questions, puzzle sets first, since one diagram earns four marks. Last two minutes: check that your answers are saved.</p><p>Guessing: with no penalty, answer everything. With −0.25 and four options, guess only after removing at least one option.</p></header>${G.map(([n,pre])=>`<section class="tight"><h2>${n}</h2><div>${Object.keys(T).filter(k=>pre.split(',').some(x=>k.startsWith(x))).map(k=>`<details><summary>${T[k].name}</summary>${strat(k)}</details>`).join('')}</div></section>`).join('')}</div>`;
+ document.getElementById('back').onclick=home}
+
+function about(){clear();
+ app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><h1>How these papers were made</h1><div class="tight"><p>All 550 questions are original. Their types, balance and difficulty follow 418 questions from seven private bank papers (2016 to 2018) and MTB's 2018 paper, which had English 15, Mathematics 15, Intelligent Questions 10 and Analytical 10.</p><p>About half the maths questions are second versions of another question with new numbers, always in a different paper.</p></div>
+ <section class="tight"><h2>What is known about the 5 December test</h2><p>From a <a href="https://www.facebook.com/groups/1218774372339467/permalink/2303718230511737/">Facebook post</a> by a coaching group's admin: 45 minutes, multiple choice, taken from anywhere, camera off, rough paper allowed, and the written test about 20 days later. The shortlist also uses academic results. MTB has not published this, so your invitation email comes first.</p><p>Not known: the number of questions, the section split and whether wrong answers cost marks.</p></section>
+ <section class="tight"><h2>Limits</h2><p>Current affairs are correct as of 2 December 2026, with a source on each. No real cutoff was found, so no pass mark is shown. This site is not connected with Mutual Trust Bank. Your scores stay in this browser.</p></section>
+ <section class="tight"><h2>Sources</h2><p><a href="https://jobstestbd.com/mutual-trust-bank-mtb-exam-question-solution/">MTB 2018</a>, <a href="https://myexaminer.net/Practics/all/1125">MTB 2017</a>, <a href="https://myexaminer.net/Practics/all/1121">City Bank 2018</a>, <a href="https://myexaminer.net/Practics/all/1129">Bank Asia 2017</a>, <a href="https://myexaminer.net/Practics/all/1127">IFIC 2017</a>, <a href="https://myexaminer.net/Practics/all/1153">UCB 2017</a>, <a href="https://myexaminer.net/Practics/all/1161">Trust Bank 2016</a>, <a href="https://myexaminer.net/Practics/all/1113">Al-Arafah 2017</a>.</p></section></div>`;
+ document.getElementById('back').onclick=home}
+home();
+})();
+</script>
+
+</body>
+</html>
