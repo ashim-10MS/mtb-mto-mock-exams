@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <style>:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<script>window.MTB_SYNC={url:"https://ldvcbfawqpvymzgazygi.supabase.co",key:"sb_publishable_q3fzX4UcQV8M8Pvxhhzo9g_a6jsUhk9"}</script>
 <title>MTB MTO Mock Exams</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -55,6 +57,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint)}.chip.no{background:var(--badbg);color:var(--bad)}.chip.ok{background:var(--goodbg);color:var(--good)}.chip.sk{background:var(--warnbg);color:var(--warn)}
 .sol{display:grid;gap:13px}.sol ol{margin:4px 0 0;padding-left:20px;display:grid;gap:3px}.why{color:var(--bad)}
 .str{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;background:var(--tint);border-radius:6px;padding:14px 16px;font-size:15px}.str h3{grid-column:1/-1}.str b{display:block;font-weight:600}
+input{font:400 16px/1.4 var(--body);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 textarea{font:13px/1.4 var(--mono);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-wrap:anywhere}
 .tabs button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}
 details{border-bottom:1px solid var(--line);padding-block:10px}summary{cursor:pointer;font-weight:500}
@@ -77,18 +80,17 @@ const qh=s=>esc(s).replace(/\(([A-D])\) \{(.*?)\}/g,'<span class="mono">($1)</sp
 let mem={};
 const get=(k,d)=>{try{const v=localStorage.getItem('mto_'+k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}};
 let saving=true;
-const put=(k,v)=>{mem[k]=v;try{localStorage.setItem('mto_'+k,JSON.stringify(v));saving=true}catch(e){saving=false}};
-put('check',1);
+const put=(k,v,quiet)=>{mem[k]=v;try{localStorage.setItem('mto_'+k,JSON.stringify(v));saving=true}catch(e){saving=false}
+ if(!quiet){if(k==='live')put('liveU',Date.now(),1);dirty()}};
+put('check',1,1);
 const keep=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
 function backup(){const u=new TextEncoder().encode(JSON.stringify({v:1,hist:get('hist',[]),miss:get('miss',[])}));let b='';u.forEach(x=>b+=String.fromCharCode(x));return 'MTB1.'+btoa(b)}
 function restore(code){let d;try{if(!code.startsWith('MTB1.'))return null;d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.slice(5).replace(/\s+/g,'')),c=>c.charCodeAt(0))))}catch(e){return null}
  if(!d||!Array.isArray(d.hist)||!Array.isArray(d.miss))return null;
- const old=get('hist',[]),seen=new Set(old.map(h=>h.p+h.when)),add=[];
- d.hist.forEach(h=>{if(!h||!P[h.p]||!Number.isFinite(h.when)||seen.has(h.p+h.when))return;const ans={},t={};
-  ids(P[h.p]).forEach(i=>{const a=(h.ans||{})[i],x=(h.t||{})[i];if(Number.isInteger(a)&&a>=0&&a<4)ans[i]=a;if(Number.isFinite(x))t[i]=x});
-  const g=grade(P[h.p],ans);add.push({p:h.p,when:h.when,ans,t,used:Number.isFinite(h.used)?h.used:0,r:g.r,w:g.w,s:g.s});seen.add(h.p+h.when)});
+ const old=get('hist',[]),seen=new Set(old.map(hkey)),add=[];
+ d.hist.forEach(x=>{const h=cleanHist(x);if(h&&!seen.has(hkey(h))){add.push(h);seen.add(hkey(h))}});
  put('hist',[...old,...add].sort((a,b)=>a.when-b.when).slice(-200));
- put('miss',[...new Set([...get('miss',[]),...d.miss.filter(i=>QS[i])])]);return add.length}
+ saveMiss([...new Set([...get('miss',[]),...d.miss.filter(i=>Object.hasOwn(QS,i))])]);return add.length}
 const ids=p=>p.secs.flatMap(s=>s.ids),fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const L='ABCD';let tick=null,keyh=null,onhide=null;
 const clear=()=>{clearInterval(tick);tick=null;if(keyh)removeEventListener('keydown',keyh);keyh=null;if(onhide)removeEventListener('pagehide',onhide);onhide=null;scrollTo(0,0)};
@@ -96,7 +98,7 @@ function grade(p,ans){let r=0,w=0,s=0;ids(p).forEach(i=>{const a=ans[i];if(a==nu
 const num=x=>Number.isInteger(x)?x:x.toFixed(2);
 function strat(t){const x=T[t];return `<div class="str"><h3>Strategy: ${x.name} <span class="soft small">(aim for ${x.t} s)</span></h3><div><b>How to recognise it</b>${esc(x.spot)}</div><div><b>How to approach it</b>${esc(x.how)}</div><div><b>The usual trap</b>${esc(x.trap)}</div><div><b>When to skip</b>${esc(x.skip)}</div></div>`}
 
-function home(){clear();
+function home(){clear();view='home';inExam=false;
  const cur=get('live',null),hist=get('hist',[]),mis=get('miss',[]);
  const item=p=>{const h=hist.filter(x=>x.p===p.id);const b=h.length?Math.max(...h.map(x=>x.r)):null;return `<div class="pitem"><div><b>${p.name}</b><div class="soft small">${p.note} · ${p.n} questions · ${p.mins} minutes${p.neg?' · −0.25':''}</div></div><div class="best mono small">${b==null?'<span class="soft">Not tried</span>':'Best '+b+'/'+p.n}</div><button data-p="${p.id}" id="start-${p.id}">${h.length?'Retake':'Start'}</button></div>`};
  const list=g=>`<div class="plist">${META.papers.filter(p=>p.group===g).map(item).join('')}</div>`;
@@ -107,31 +109,33 @@ function home(){clear();
  <section class="tight"><h2>Warm-up</h2>${list('warm')}</section>
  <section class="tight"><h2>Other private banks</h2><p class="soft small">Heavier on vocabulary, grammar and general knowledge, like the UCB 2017 and City Bank 2018 papers.</p>${list('other')}</section>
  <section class="tight"><h2>Your mistakes</h2><div class="row sp"><p>${mis.length?`${mis.length} question${mis.length>1?'s':''} to fix. A question leaves this list when you get it right.`:'Questions you miss will collect here for untimed practice.'}</p><button id="drill" ${mis.length?'':'disabled'}>Practise mistakes</button></div></section>
- <section class="tight"><h2>Your progress</h2>${saving?`<p class="soft small">Saved in this browser after every answer. It stays when you close the page or restart. Clearing browser data or using a private window removes it.</p>`:`<p class="dialog"><b>This browser is not saving your progress.</b> Leave private browsing or allow site data, then reload. Until then, closing the page loses your scores.</p>`}
+ ${accountBox()}
+ <section class="tight"><h2>Your progress</h2>${saving?`<p class="soft small">Saved in this browser after every answer.${CFG&&sess()?' Also saved to your account.':' Clearing browser data or using a private window removes it.'}</p>`:`<p class="dialog"><b>This browser is not saving your progress.</b> Leave private browsing or allow site data, then reload. Until then, closing the page loses your scores.</p>`}
  ${hist.length?`<div class="plist">${[...hist].reverse().map(h=>`<div class="pitem"><div><b>${P[h.p]?P[h.p].name:''}</b><div class="soft small">${new Date(h.when).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div><div class="best mono small">${h.r}/${P[h.p]?P[h.p].n:''}</div><button data-h="${hist.indexOf(h)}">Open result</button></div>`).join('')}</div>`:'<p>Finished papers will be listed here.</p>'}
  <details id="bk"><summary>Back up or move to another device</summary><div class="tight" style="padding-top:12px"><p class="small soft">Copy the code and keep it, for example in a message to yourself. Paste it here on another device and restore. It adds to what is already there. An unfinished paper is not included.</p><div class="row"><button id="bcopy" ${hist.length||mis.length?'':'disabled'}>Copy backup code</button></div><label class="small" for="bcode">Backup code</label><textarea id="bcode" rows="3" spellcheck="false" autocomplete="off"></textarea><div class="row"><button id="brest">Restore</button><span id="bmsg" class="small" role="status"></span></div></div></details></section>
  <section class="row"><button id="guide">Strategy for every question type</button><button id="about">How these papers were made</button></section></div>`;
  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>brief(P[b.dataset.p]));
  if(cur&&P[cur.p])document.getElementById('resume').onclick=()=>exam(cur);
  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>result(hist[+b.dataset.h]));
+ accountWire();
  const bc=document.getElementById('bcode'),bm=document.getElementById('bmsg');
  document.getElementById('bcopy').onclick=async()=>{const c=backup();try{await navigator.clipboard.writeText(c);bm.textContent='Backup code copied.'}catch(e){bc.value=c;bc.focus();bc.select();bm.textContent='Copy the selected code.'}};
  document.getElementById('brest').onclick=()=>{const n=restore(bc.value.trim());if(n==null){bm.textContent='That code is not complete. Copy the whole code and paste it again.';return}home();document.getElementById('bk').open=true;document.getElementById('bmsg').textContent=n+' result'+(n===1?'':'s')+' added.'};
  document.getElementById('drill').onclick=drill;document.getElementById('guide').onclick=guide;document.getElementById('about').onclick=about}
 
-function brief(p){clear();const cur=get('live',null);
+function brief(p){clear();view='brief';const cur=get('live',null);
  app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><h1>${p.name}</h1><div class="tbl"><table><tr><th>Section</th><th class="n">Questions</th></tr>${p.secs.map(s=>`<tr><td>${s.name}</td><td class="n">${s.ids.length}</td></tr>`).join('')}<tr><td><b>Total, in ${p.mins} minutes</b></td><td class="n"><b>${p.n}</b></td></tr></table></div>
  <div class="tight"><p>You have about <b>${Math.round(p.mins*60/p.n)} seconds</b> a question. Go through once taking the quick marks, mark the slow ones, then come back.</p><p>${p.neg?'Each wrong answer costs 0.25.':'MTB has not said whether wrong answers cost marks. Your result shows the score both ways. Follow the instructions in your own invitation.'}</p><p class="soft">Keys: A to D or 1 to 4 answer, arrows move, M marks. The clock keeps running if you leave the page.</p>${cur?'<p class="why">Starting this discards your unfinished paper.</p>':''}</div><div><button class="pri" id="go">Start the clock</button></div></div>`;
  document.getElementById('back').onclick=home;
  document.getElementById('go').onclick=()=>{keep();const l={p:p.id,end:Date.now()+p.mins*60000,ans:{},mk:{},t:{},at:0};put('live',l);exam(l)}}
 
-function exam(live){clear();const p=P[live.p],all=ids(p);let since=Date.now(),ask=false;
+function exam(live){clear();view='exam';inExam=true;const p=P[live.p],all=ids(p);let since=Date.now(),ask=false;
  const left=()=>(live.end-Date.now())/1000;
  const bank=()=>{const n=Math.min(Date.now(),live.end);const id=all[live.at];live.t[id]=(live.t[id]||0)+Math.max(0,n-since)/1000;since=Date.now();put('live',live)};
- const go=i=>{if(i<0||i>=all.length)return;bank();live.at=i;ask=false;draw();scrollTo(0,0)};
- const finish=()=>{bank();put('live',null);const g=grade(p,live.ans);const used=Math.min(p.mins*60,p.mins*60-left());
-  const h={p:p.id,when:Date.now(),ans:live.ans,t:live.t,used,r:g.r,w:g.w,s:g.s};const hist=get('hist',[]);hist.push(h);put('hist',hist.slice(-200));
-  const m=new Set(get('miss',[]));all.forEach(i=>live.ans[i]===QS[i].k?m.delete(i):m.add(i));put('miss',[...m]);result(h)};
+ const go=i=>{if(i<0||i>=all.length)return;bank();live.at=i;put('live',live);ask=false;draw();scrollTo(0,0)};
+ const finish=()=>{bank();inExam=false;Object.keys(live.t).forEach(i=>live.t[i]=Math.round(live.t[i]*10)/10);put('live',null);const g=grade(p,live.ans);const used=Math.min(p.mins*60,p.mins*60-left());
+  const h={k:p.id+':'+(live.end-p.mins*60000),p:p.id,when:Math.min(Date.now(),live.end),ans:live.ans,t:live.t,used,r:g.r,w:g.w,s:g.s};const hist=get('hist',[]).filter(x=>hkey(x)!==h.k);hist.push(h);put('hist',hist.slice(-200));
+  const m=new Set(get('miss',[])),missed=all.filter(i=>live.ans[i]!==QS[i].k);all.forEach(i=>m.delete(i));missed.forEach(i=>m.add(i));saveMiss([...m],missed);result(h)};
  function draw(){const id=all[live.at],q=QS[id],sec=p.secs.find(s=>s.ids.includes(id)),un=all.filter(i=>live.ans[i]==null).length;
   app.innerHTML=`<div class="bar row sp"><div><b>${p.name}</b> <span class="soft small">${sec.name}</span></div><div class="row"><span class="clock" id="clock" role="timer"></span><button class="pri" id="submit">Submit</button></div></div>
   ${ask?`<div class="dialog row sp" role="alertdialog"><span>Submit now? ${un?un+' unanswered, with '+fmt(left())+' left.':'Every question is answered.'}</span><span class="row"><button id="no">Keep working</button><button class="pri" id="yes">Submit paper</button></span></div>`:''}
@@ -160,7 +164,7 @@ function rev(q,a,t){const st=a==null?['sk','Not answered']:a===q.k?['ok','Correc
  <div class="opts">${q.o.map((o,i)=>`<div class="opt box ${i===q.k?'ok':i===a?'no':''}"><i>${L[i]}</i><span>${esc(o)}</span></div>`).join('')}</div>
  <div class="sol">${a!=null&&a!==q.k?`<div><h3>Why ${L[a]} is wrong</h3><p class="why">${esc(q.w[a])}</p></div>`:''}<div><h3>Solution: ${L[q.k]}</h3><ol>${q.sol.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div>${a===q.k?'':strat(q.type)}</div></article>`}
 
-function result(h){clear();const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.w;let f=g.w?'no':g.s?'sk':'all';
+function result(h){clear();view='result';inExam=false;const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.w;let f=g.w?'no':g.s?'sk':'all';
  const secs=p.secs.map(s=>{const r=s.ids.filter(i=>h.ans[i]===QS[i].k).length,t=s.ids.reduce((a,i)=>a+(h.t[i]||0),0);return{n:s.name,r,c:s.ids.length,t}});
  const ty={};all.forEach(i=>{const q=QS[i],x=ty[q.type]=ty[q.type]||{r:0,c:0,t:0};x.c++;x.t+=h.t[i]||0;if(h.ans[i]===q.k)x.r++});
  const weak=Object.entries(ty).filter(([,x])=>x.r<x.c).sort((a,b)=>(b[1].c-b[1].r)-(a[1].c-a[1].r)).slice(0,6);
@@ -183,25 +187,94 @@ function result(h){clear();const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.
   const l=all.filter(F[f][1]);document.getElementById('rev').innerHTML=l.length?l.map(i=>rev(QS[i],h.ans[i],h.t[i]||0)).join(''):'<p class="soft" style="padding-block:20px">Nothing here.</p>';
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;show()})};show()}
 
-function drill(){clear();let list=get('miss',[]).filter(i=>QS[i]);let n=0,a=null;
+function drill(){clear();view='drill';let list=get('miss',[]).filter(i=>QS[i]);let n=0,a=null;
  const draw=()=>{if(n>=list.length){const m=get('miss',[]).length;app.innerHTML=`<div class="stack"><h1>Practice done</h1><p>${m?m+' still to fix.':'No mistakes left.'}</p><div><button class="pri" id="back">All papers</button></div></div>`;document.getElementById('back').onclick=home;return}
   const q=QS[list[n]];
   app.innerHTML=`<div class="stack"><div class="row sp"><button id="back">All papers</button><span class="mono soft">${n+1} of ${list.length}</span></div>${a==null?`<div class="tight" style="gap:18px"><div class="row"><span class="chip">${T[q.type].name}</span></div>${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div></div>`:rev(q,a)+`<div><button class="pri" id="next">Next</button></div>`}</div>`;
   document.getElementById('back').onclick=home;
-  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{a=+b.dataset.o;if(a===q.k)put('miss',get('miss',[]).filter(i=>i!==q.id));draw()});
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{a=+b.dataset.o;if(a===q.k)saveMiss(get('miss',[]).filter(i=>i!==q.id));draw()});
   if(a!=null)document.getElementById('next').onclick=()=>{n++;a=null;draw();scrollTo(0,0)}};draw()}
 
-function guide(){clear();const G=[['Maths','m_'],['Analytical','a_,seat,team,route'],['English','e_'],['Banking, general knowledge and ICT','g_']];
+function guide(){clear();view='guide';const G=[['Maths','m_'],['Analytical','a_,seat,team,route'],['English','e_'],['Banking, general knowledge and ICT','g_']];
  app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><header class="tight"><h1>Strategy</h1><p>Pass one: answer everything you can in under 45 seconds and mark the rest. Pass two: marked questions, puzzle sets first, since one diagram earns four marks. Last two minutes: check that your answers are saved.</p><p>Guessing: with no penalty, answer everything. With −0.25 and four options, guess only after removing at least one option.</p></header>${G.map(([n,pre])=>`<section class="tight"><h2>${n}</h2><div>${Object.keys(T).filter(k=>pre.split(',').some(x=>k.startsWith(x))).map(k=>`<details><summary>${T[k].name}</summary>${strat(k)}</details>`).join('')}</div></section>`).join('')}</div>`;
  document.getElementById('back').onclick=home}
 
-function about(){clear();
+function about(){clear();view='about';
  app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><h1>How these papers were made</h1><div class="tight"><p>All 550 questions are original. Their types, balance and difficulty follow 418 questions from seven private bank papers (2016 to 2018) and MTB's 2018 paper, which had English 15, Mathematics 15, Intelligent Questions 10 and Analytical 10.</p><p>About half the maths questions are second versions of another question with new numbers, always in a different paper.</p></div>
  <section class="tight"><h2>What is known about the 5 December test</h2><p>From a <a href="https://www.facebook.com/groups/1218774372339467/permalink/2303718230511737/">Facebook post</a> by a coaching group's admin: 45 minutes, multiple choice, taken from anywhere, camera off, rough paper allowed, and the written test about 20 days later. The shortlist also uses academic results. MTB has not published this, so your invitation email comes first.</p><p>Not known: the number of questions, the section split and whether wrong answers cost marks.</p></section>
- <section class="tight"><h2>Limits</h2><p>Current affairs are correct as of 2 December 2026, with a source on each. No real cutoff was found, so no pass mark is shown. This site is not connected with Mutual Trust Bank. Your progress stays in this browser unless you copy a backup code.</p></section>
+ <section class="tight"><h2>Limits</h2><p>Current affairs are correct as of 2 December 2026, with a source on each. No real cutoff was found, so no pass mark is shown. This site is not connected with Mutual Trust Bank. Your progress stays in this browser unless you sign in or copy a backup code.</p></section>
  <section class="tight"><h2>Sources</h2><p><a href="https://jobstestbd.com/mutual-trust-bank-mtb-exam-question-solution/">MTB 2018</a>, <a href="https://myexaminer.net/Practics/all/1125">MTB 2017</a>, <a href="https://myexaminer.net/Practics/all/1121">City Bank 2018</a>, <a href="https://myexaminer.net/Practics/all/1129">Bank Asia 2017</a>, <a href="https://myexaminer.net/Practics/all/1127">IFIC 2017</a>, <a href="https://myexaminer.net/Practics/all/1153">UCB 2017</a>, <a href="https://myexaminer.net/Practics/all/1161">Trust Bank 2016</a>, <a href="https://myexaminer.net/Practics/all/1113">Al-Arafah 2017</a>.</p></section></div>`;
  document.getElementById('back').onclick=home}
-home();
+// ---------- account and sync (active only where window.MTB_SYNC is set)
+const CFG=window.MTB_SYNC||null;let view='',inExam=false,note='',syncing=null,again=false,timer=null,drop=0;
+const sess=()=>get('sess',null);
+const hkey=h=>h.k||h.p+':'+h.when;
+const stable=v=>Array.isArray(v)?'['+v.map(stable).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stable(v[k])).join()+'}':JSON.stringify(v);
+const cleanAns=(p,a)=>{const o={};ids(p).forEach(i=>{const x=(a||{})[i];if(Number.isInteger(x)&&x>=0&&x<4)o[i]=x});return o};
+const cleanT=(p,t)=>{const o={};ids(p).forEach(i=>{const x=(t||{})[i];if(Number.isFinite(x)&&x>=0)o[i]=Math.round(x*10)/10});return o};
+function cleanHist(h){if(!h||!Object.hasOwn(P,h.p)||!Number.isFinite(h.when))return null;const p=P[h.p],ans=cleanAns(p,h.ans),g=grade(p,ans);const o={p:h.p,when:h.when,ans,t:cleanT(p,h.t),used:Number.isFinite(h.used)?Math.round(h.used):0,r:g.r,w:g.w,s:g.s};if(typeof h.k==='string'&&h.k.length<40)o.k=h.k;return o}
+function cleanLive(l){if(!l||!Object.hasOwn(P,l.p)||!Number.isFinite(l.end))return null;const p=P[l.p],mk={};ids(p).forEach(i=>{if((l.mk||{})[i])mk[i]=1});return{p:l.p,end:l.end,ans:cleanAns(p,l.ans),mk,t:cleanT(p,l.t),at:Number.isInteger(l.at)&&l.at>=0&&l.at<p.n?l.at:0}}
+function clean(d){d=d&&typeof d==='object'?d:{};const mt={};Object.entries(d.mt||{}).forEach(([i,v])=>{if(Object.hasOwn(QS,i)&&Array.isArray(v)&&Number.isFinite(v[1]))mt[i]=[v[0]?1:0,v[1]]});
+ return{hist:(Array.isArray(d.hist)?d.hist:[]).map(cleanHist).filter(Boolean),mt,live:cleanLive(d.live),liveU:Number.isFinite(d.liveU)?d.liveU:0}}
+function local(){const mt={...get('mt',{})},h=get('hist',[]),last=h.length?h[h.length-1].when:1;get('miss',[]).forEach(i=>{if(!mt[i])mt[i]=[1,last]});return clean({hist:h,mt,live:get('live',null),liveU:get('liveU',0)})}
+function merge(a,b){const m=new Map();[...b.hist,...a.hist].forEach(h=>m.set(hkey(h),h));const mt={...a.mt};Object.entries(b.mt).forEach(([i,v])=>{if(!mt[i]||v[1]>mt[i][1])mt[i]=v});
+ const useB=b.liveU>a.liveU&&!inExam;return{hist:[...m.values()].sort((x,y)=>x.when-y.when).slice(-200),mt,live:useB?b.live:a.live,liveU:useB?b.liveU:a.liveU}}
+function apply(d){put('hist',d.hist,1);put('mt',d.mt,1);put('miss',Object.keys(d.mt).filter(i=>d.mt[i][0]),1);put('liveU',d.liveU,1);put('live',d.live,1)}
+function saveMiss(list,touched){const now=Date.now(),mt={...local().mt},set=new Set(list);Object.keys(mt).forEach(i=>{if(mt[i][0]&&!set.has(i))mt[i]=[0,now]});list.forEach(i=>{if(!mt[i]||!mt[i][0]||(touched||[]).includes(i))mt[i]=[1,now]});put('mt',mt,1);put('miss',list)}
+async function api(path,opt={},token){const r=await fetch(CFG.url+path,{...opt,headers:{apikey:CFG.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error('api');e.status=r.status;e.code=(j&&(j.error_code||j.code||j.error))||'';throw e}return j}
+const setSess=j=>put('sess',j&&{a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email},1);
+async function token(){let s=sess();if(!s)return null;if(s.x-Date.now()>60000)return s.a;
+ try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.r})});if(sess()&&sess().id===j.user.id)setSess(j);return j.access_token}
+ catch(e){const n=sess();if(n&&n.r!==s.r&&n.x-Date.now()>60000)return n.a;if(e.status===400||e.status===401||e.status===403){put('sess',null,1);note='You were signed out. Sign in to sync again.'}throw e}}
+function dirty(){if(!CFG||!sess())return;clearTimeout(timer);timer=setTimeout(sync,inExam?4000:800)}
+function sync(){if(!CFG||!sess())return Promise.resolve(false);if(syncing){again=true;return syncing}
+ syncing=(async()=>{let ok=false;try{for(let n=0;n<4;n++){const s=sess();if(!s)return false;const t=await token(),gen=drop;
+   const rows=await api('/rest/v1/progress?select=data,rev',{},t);if(gen!==drop||!sess()||sess().id!==s.id)return false;
+   const own=get('owner',null),mine=own&&own!==s.id?clean({}):local(),row=rows[0],theirs=clean(row&&row.data);
+   const before=stable(mine),m=merge(mine,theirs),now=stable(m);if(before!==now||own!==s.id){put('owner',s.id,1);apply(m);if(view==='home'&&before!==now)home()}
+   if(row&&now===stable(theirs)){ok=true;break}
+   let done;if(row)done=(await api('/rest/v1/progress?user_id=eq.'+s.id+'&rev=eq.'+row.rev,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data:m,rev:row.rev+1,updated_at:new Date().toISOString()})},t)).length===1;
+   else try{await api('/rest/v1/progress',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({data:m})},t);done=true}catch(e){if(e.status!==409)throw e;done=false}
+   if(done){ok=true;break}}
+  if(!ok)timer=setTimeout(sync,30000);note=ok?'Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'.':'Not synced yet. It will retry.'}
+ catch(e){if(sess()){clearTimeout(timer);timer=setTimeout(sync,30000)}if(sess())note=navigator.onLine===false?'You are offline. Saved on this device, and it will sync when you reconnect.':'Could not reach your account. Saved on this device, and it will retry.'}
+ finally{syncing=null;const el=document.getElementById('snote');if(el)el.textContent=note;if(again){again=false;dirty()}}return ok})();return syncing}
+const AE={invalid_credentials:'That email and password do not match.',email_not_confirmed:'Confirm your email first. Check your inbox for the link.',user_already_exists:'That email already has an account. Sign in instead.',email_exists:'That email already has an account. Sign in instead.',weak_password:'Choose a longer password with letters and numbers.',email_address_not_authorized:'Sign-up emails cannot reach this address yet. Ask the site owner.',over_email_send_rate_limit:'Too many emails were sent. Wait an hour and try again.',over_request_rate_limit:'Too many tries. Wait a few minutes.',same_password:'Use a password different from the old one.',email_address_invalid:'Check the email address.',validation_failed:'Check the email address.',signup_disabled:'New accounts are closed.'};
+const aerr=e=>e.status?(AE[e.code]||'That did not work. Try again in a minute.'):'No connection. Check your internet and try again.';
+const here=()=>encodeURIComponent(location.origin+location.pathname);
+function account(recover){clear();view='account';inExam=false;
+ app.innerHTML=`<div class="stack"><div><button id="back">All papers</button></div><h1>${recover?'Choose a new password':'Sign in to sync'}</h1>${recover?'':'<p>Your papers, scores and mistakes follow you to any device. Results already on this device are added to your account.</p>'}
+ <form id="af" class="tight" style="max-width:420px">${recover?'':'<label for="aemail">Email</label><input id="aemail" type="email" autocomplete="username" required>'}<label for="apass">${recover?'New password':'Password'} <span class="soft small">at least 8 characters</span></label><input id="apass" type="password" minlength="8" autocomplete="${recover?'new-password':'current-password'}" required>
+ <div class="row"><button class="pri" id="ain" type="submit">${recover?'Save password':'Sign in'}</button>${recover?'':'<button id="anew" type="button">Create account</button><button id="aforgot" type="button">Forgot password</button>'}</div><p id="amsg" role="status"></p></form>
+ ${recover?'':'<p class="soft small">Your email and results are stored in this site\'s database. Use a password you do not use anywhere else. The site owner can see your email and results, but not your password.</p>'}</div>`;
+ const $=i=>document.getElementById(i),msg=t=>{const m=$('amsg');if(m)m.textContent=t},busy=b=>app.querySelectorAll('#af button').forEach(x=>x.disabled=b);
+ const creds=()=>({email:$('aemail').value.trim(),password:$('apass').value});
+ $('back').onclick=home;
+ $('af').onsubmit=async e=>{e.preventDefault();busy(true);msg('');
+  try{if(recover){await api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:$('apass').value})},recover);note='';account();document.getElementById('amsg').textContent='Password changed. Sign in with it.';return}
+   const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify(creds())});setSess(j);note='Syncing…';home();sync()}
+  catch(x){msg(aerr(x));busy(false)}};
+ if(recover)return;
+ $('anew').onclick=async()=>{if(!$('af').reportValidity())return;busy(true);msg('');
+  try{const j=await api('/auth/v1/signup?redirect_to='+here(),{method:'POST',body:JSON.stringify(creds())});
+   if(j.access_token){setSess(j);note='Syncing…';home();sync();return}
+   msg('Check your email for a confirmation link, then sign in here. If you already have an account, just sign in.')}
+  catch(x){msg(aerr(x))}busy(false)};
+ $('aforgot').onclick=async()=>{if(!$('aemail').reportValidity())return;busy(true);
+  try{await api('/auth/v1/recover?redirect_to='+here(),{method:'POST',body:JSON.stringify({email:$('aemail').value.trim()})});msg('If that email has an account, a reset link is on its way.')}catch(x){msg(aerr(x))}busy(false)}}
+async function signout(force){if(!force&&syncing)await syncing;const ok=force||await sync();if(!ok){const b=document.getElementById('sout'),n=document.getElementById('snote');if(!b)return;n.textContent='Your latest progress has not reached your account. Signing out now removes it from this device.';b.textContent='Sign out anyway';b.onclick=()=>signout(true);return}
+ const s=sess();drop++;clearTimeout(timer);if(s)api('/auth/v1/logout?scope=local',{method:'POST'},s.a).catch(()=>{});
+ ['sess','owner','hist','mt','miss','live','liveU'].forEach(k=>{delete mem[k];try{localStorage.removeItem('mto_'+k)}catch(e){}});note='';home()}
+function accountBox(){if(!CFG)return'';const s=sess();return `<section class="tight"><h2>Account</h2><div class="row sp">${s?`<div><b style="overflow-wrap:anywhere">${esc(s.email)}</b><div class="soft small" id="snote" role="status">${esc(note)}</div></div><div class="row"><button id="snow">Sync now</button><button id="sout">Sign out</button></div>`:`<p>${note?esc(note):'Sign in to keep the same progress on your phone and laptop.'}</p><button class="pri" id="sin">Sign in or create account</button>`}</div></section>`}
+function accountWire(){if(!CFG)return;const $=i=>document.getElementById(i);if($('sin'))$('sin').onclick=()=>account();if($('snow'))$('snow').onclick=()=>{$('snote').textContent='Syncing…';sync()};if($('sout'))$('sout').onclick=()=>{$('snote').textContent='Saving to your account…';signout()}}
+function bootSync(){if(!CFG)return false;const h=new URLSearchParams(location.hash.slice(1));if(h.has('access_token')||h.has('error')){const ty=h.get('type'),tk=h.get('access_token');history.replaceState(null,'',location.pathname);
+  if(ty==='recovery'&&tk){account(tk);return true}
+  account();document.getElementById('amsg').textContent=tk?'Email confirmed. Sign in to start syncing.':'That link has expired or was already used. Sign in, or ask for a new link.';return true}
+ return false}
+addEventListener('online',dirty);document.addEventListener('visibilitychange',()=>{if(CFG&&sess()){if(document.visibilityState==='hidden'){clearTimeout(timer);sync()}else if(!inExam)sync()}});
+// ---------- end account and sync
+if(!bootSync()){home();sync()}
 })();
 </script>
 
