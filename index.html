@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .meter{height:9px;border-radius:5px;background:var(--tint);min-width:80px;overflow:hidden}.meter span{display:block;height:100%;background:var(--accent)}
 .card{display:grid;gap:13px;padding-block:22px;border-bottom:1px solid var(--line)}
 .chip{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint)}.chip.no{background:var(--badbg);color:var(--bad)}.chip.ok{background:var(--goodbg);color:var(--good)}.chip.sk{background:var(--warnbg);color:var(--warn)}
-.sol{display:grid;gap:16px}.ansl{font-size:17px}.walk{display:grid;gap:12px}.walk>p{max-width:none}.step{display:grid;gap:5px;padding-left:14px;border-left:2px solid var(--line)}.step h4{margin:0 0 2px;font:600 15.5px/1.3 var(--body)}.step p{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tick{color:var(--good);font-weight:700}.why{color:var(--bad)}
+.sol{display:grid;gap:16px}.ask{display:grid;gap:10px}.cpbox{width:100%;min-height:180px;font:13px/1.45 var(--mono);color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px}.ansl{font-size:17px}.walk{display:grid;gap:12px}.walk>p{max-width:none}.step{display:grid;gap:5px;padding-left:14px;border-left:2px solid var(--line)}.step h4{margin:0 0 2px;font:600 15.5px/1.3 var(--body)}.step p{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tick{color:var(--good);font-weight:700}.why{color:var(--bad)}
 .str{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;background:var(--tint);border-radius:6px;padding:14px 16px;font-size:15px}.str h3{grid-column:1/-1}.str b{display:block;font-weight:600}
 input{font:400 16px/1.4 var(--body);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 textarea{font:13px/1.4 var(--mono);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-wrap:anywhere}
@@ -78,6 +78,21 @@ const T=META.types,P=Object.fromEntries(META.papers.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FR={'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾'};
 const nice=s=>String(s).replace(/(\d) (1\/2|1\/3|2\/3|1\/4|3\/4)(?![\d\/])/g,(m,a,b)=>a+FR[b]);
+const plain=s=>nice(s).replace(/\{(.*?)\}/g,'$1');
+function chatText(q,a){const ln=["I'm preparing for the Mutual Trust Bank (MTB) Management Trainee Officer online test. I'm confused about this practice question. Please explain it simply, step by step, and then answer my follow-up questions.",''];
+ if(q.g)ln.push(q.g.startsWith('rc')?'Passage:':'Rules:',plain(META.groups[q.g]),'');
+ ln.push(`Question (${T[q.type].name}):`,plain(q.q),'');q.o.forEach((o,i)=>ln.push(`${'ABCD'[i]}) ${plain(o)}`));ln.push('');
+ ln.push(a==null?'I did not answer it.':a===q.k?`I chose ${'ABCD'[a]}, which is correct, but I want to understand it better.`:`I chose ${'ABCD'[a]}: ${plain(q.o[a])}`);
+ ln.push(`The answer key says ${'ABCD'[q.k]}: ${plain(q.o[q.k])}`);if(a!=null&&a!==q.k&&q.w[a])ln.push(`The site's reason ${'ABCD'[a]} is wrong: ${plain(q.w[a])}`);
+ ln.push('',"The site's solution:");if(q.tr)ln.push('Trick: '+plain(q.tr));
+ q.sol.forEach(([t,ls],i)=>{ln.push(`Step ${i+1}: ${plain(t)}`);ls.forEach(l=>ln.push('- '+plain(l)))});
+ ln.push('','If you think the answer key is wrong, say so and explain why.','','My question: ');return ln.join('\n')}
+async function copyText(s){try{if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(s);return true}}catch(e){}
+ const t=document.createElement('textarea');t.value=s;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const q=QS[b.dataset.cp];if(!q)return;
+ const a=b.dataset.a===''?null:+b.dataset.a,s=chatText(q,a),box=b.closest('.ask'),st=box.querySelector('[role=status]');box.querySelector('textarea')?.remove();
+ if(await copyText(s)){st.textContent='Copied. Paste it into Claude, ChatGPT or Gemini and type your question at the end.'}
+ else{st.textContent='Your browser blocked copying. Select the text below and copy it.';const t=document.createElement('textarea');t.className='cpbox';t.readOnly=true;t.value=s;box.appendChild(t);t.focus();t.select()}});
 const qh=s=>esc(nice(s)).replace(/\(([A-D])\) \{(.*?)\}/g,'<span class="mono">($1)</span> <u>$2</u>');
 let mem={};
 const get=(k,d)=>{try{const v=localStorage.getItem('mto_'+k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}};
@@ -165,7 +180,7 @@ function rev(q,a,t){const st=a==null?['sk','Not answered']:a===q.k?['ok','Correc
  ${q.g?`<details><summary>Show the ${q.g.startsWith('rc')?'passage':'rules'}</summary><div class="ctx">${esc(META.groups[q.g])}</div></details>`:''}<div class="q">${qh(q.q)}</div>
  <div class="opts">${q.o.map((o,i)=>`<div class="opt box ${i===q.k?'ok':i===a?'no':''}"><i>${L[i]}</i><span>${esc(nice(o))}</span></div>`).join('')}</div>
  <div class="sol"><p class="ansl">Correct answer: <b>${esc(nice(q.o[q.k]))}</b> (Option ${L[q.k]})</p>${a!=null&&a!==q.k?`<div><h3>Why ${L[a]} is wrong</h3><p class="why">${esc(nice(q.w[a]))}</p></div>`:''}
- <div class="walk"><h3>Step-by-step solution</h3>${q.tr?`<p>The trick: <b>${esc(nice(q.tr))}</b></p>`:''}${q.sol.map(([t,ls],i)=>`<div class="step"><h4>Step ${i+1}: ${esc(nice(t))}</h4>${ls.map(l=>`<p>${esc(nice(l))}</p>`).join('')}</div>`).join('')}<p class="ansl">Answer: <b>${esc(nice(q.o[q.k]))}</b> <span class="tick" aria-hidden="true">✓</span></p>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div>${a===q.k?'':strat(q.type)}</div></article>`}
+ <div class="walk"><h3>Step-by-step solution</h3>${q.tr?`<p>The trick: <b>${esc(nice(q.tr))}</b></p>`:''}${q.sol.map(([t,ls],i)=>`<div class="step"><h4>Step ${i+1}: ${esc(nice(t))}</h4>${ls.map(l=>`<p>${esc(nice(l))}</p>`).join('')}</div>`).join('')}<p class="ansl">Answer: <b>${esc(nice(q.o[q.k]))}</b> <span class="tick" aria-hidden="true">✓</span></p>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div><div class="ask"><div class="row"><button data-cp="${q.id}" data-a="${a==null?'':a}">Copy for a chatbot</button><span class="small soft" role="status"></span></div></div>${a===q.k?'':strat(q.type)}</div></article>`}
 
 function result(h){clear();view='result';inExam=false;const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.w;let f=g.w?'no':g.s?'sk':'all';
  const secs=p.secs.map(s=>{const r=s.ids.filter(i=>h.ans[i]===QS[i].k).length,t=s.ids.reduce((a,i)=>a+(h.t[i]||0),0);return{n:s.name,r,c:s.ids.length,t}});
