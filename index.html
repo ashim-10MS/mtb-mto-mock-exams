@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .meter{height:9px;border-radius:5px;background:var(--tint);min-width:80px;overflow:hidden}.meter span{display:block;height:100%;background:var(--accent)}
 .card{display:grid;gap:13px;padding-block:22px;border-bottom:1px solid var(--line)}
 .chip{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint)}.chip.no{background:var(--badbg);color:var(--bad)}.chip.ok{background:var(--goodbg);color:var(--good)}.chip.sk{background:var(--warnbg);color:var(--warn)}
-.sol{display:grid;gap:13px}.sol ol{margin:4px 0 0;padding-left:20px;display:grid;gap:3px}.why{color:var(--bad)}
+.sol{display:grid;gap:16px}.ansl{font-size:17px}.walk{display:grid;gap:12px}.walk>p{max-width:none}.step{display:grid;gap:5px;padding-left:14px;border-left:2px solid var(--line)}.step h4{margin:0 0 2px;font:600 15.5px/1.3 var(--body)}.step p{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tick{color:var(--good);font-weight:700}.why{color:var(--bad)}
 .str{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;background:var(--tint);border-radius:6px;padding:14px 16px;font-size:15px}.str h3{grid-column:1/-1}.str b{display:block;font-weight:600}
 input{font:400 16px/1.4 var(--body);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 textarea{font:13px/1.4 var(--mono);width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-wrap:anywhere}
@@ -76,7 +76,9 @@ try{const [a,b]=await Promise.all([fetch('questions.json'),fetch('meta.json')]);
 catch(e){app.innerHTML='<p>The question bank did not load. Check your connection and reload the page.</p>';return}
 const T=META.types,P=Object.fromEntries(META.papers.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const qh=s=>esc(s).replace(/\(([A-D])\) \{(.*?)\}/g,'<span class="mono">($1)</span> <u>$2</u>');
+const FR={'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾'};
+const nice=s=>String(s).replace(/(\d) (1\/2|1\/3|2\/3|1\/4|3\/4)(?![\d\/])/g,(m,a,b)=>a+FR[b]);
+const qh=s=>esc(nice(s)).replace(/\(([A-D])\) \{(.*?)\}/g,'<span class="mono">($1)</span> <u>$2</u>');
 let mem={};
 const get=(k,d)=>{try{const v=localStorage.getItem('mto_'+k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}};
 let saving=true;
@@ -141,7 +143,7 @@ function exam(live){clear();view='exam';inExam=true;const p=P[live.p],all=ids(p)
   ${ask?`<div class="dialog row sp" role="alertdialog"><span>Submit now? ${un?un+' unanswered, with '+fmt(left())+' left.':'Every question is answered.'}</span><span class="row"><button id="no">Keep working</button><button class="pri" id="yes">Submit paper</button></span></div>`:''}
   <div class="exam"><main class="tight" style="gap:18px;align-content:start;min-width:0"><div class="row sp"><span class="mono soft">Question ${live.at+1} of ${all.length}</span><button id="mark" aria-pressed="${!!live.mk[id]}">${live.mk[id]?'Marked for review':'Mark for review'}</button></div>
   ${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div>
-  <div class="opts">${q.o.map((o,i)=>`<button class="opt ${live.ans[id]===i?'on':''}" data-o="${i}" aria-pressed="${live.ans[id]===i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+  <div class="opts">${q.o.map((o,i)=>`<button class="opt ${live.ans[id]===i?'on':''}" data-o="${i}" aria-pressed="${live.ans[id]===i}"><i>${L[i]}</i><span>${esc(nice(o))}</span></button>`).join('')}</div>
   <div class="row sp"><button id="prev" ${live.at?'':'disabled'}>Previous</button><button id="clr" ${live.ans[id]==null?'disabled':''}>Clear answer</button><button class="pri" id="next" ${live.at<all.length-1?'':'disabled'}>Next</button></div></main>
   <aside class="sheet" aria-label="Answer sheet">${p.secs.map(s=>`<div class="sec"><span class="small soft">${s.name}</span><div class="grid">${s.ids.map(i=>{const k=all.indexOf(i);return `<button class="bub ${live.ans[i]!=null?'on':''} ${live.mk[i]?'mk':''} ${k===live.at?'cur':''}" data-k="${k}" aria-label="Question ${k+1}${live.ans[i]!=null?', answered':''}${live.mk[i]?', marked':''}">${k+1}</button>`}).join('')}</div></div>`).join('')}<p class="small soft">Filled: answered. Dashed: marked for review.</p></aside></div>`;
   const $=i=>document.getElementById(i);
@@ -161,8 +163,9 @@ function exam(live){clear();view='exam';inExam=true;const p=P[live.p],all=ids(p)
 function rev(q,a,t){const st=a==null?['sk','Not answered']:a===q.k?['ok','Correct']:['no','Wrong'];
  return `<article class="card"><div class="row"><span class="chip ${st[0]}">${st[1]}</span><span class="chip">${T[q.type].name}</span>${t!=null?`<span class="small soft mono">${fmt(t)} spent, aim ${fmt(T[q.type].t)}</span>`:''}</div>
  ${q.g?`<details><summary>Show the ${q.g.startsWith('rc')?'passage':'rules'}</summary><div class="ctx">${esc(META.groups[q.g])}</div></details>`:''}<div class="q">${qh(q.q)}</div>
- <div class="opts">${q.o.map((o,i)=>`<div class="opt box ${i===q.k?'ok':i===a?'no':''}"><i>${L[i]}</i><span>${esc(o)}</span></div>`).join('')}</div>
- <div class="sol">${a!=null&&a!==q.k?`<div><h3>Why ${L[a]} is wrong</h3><p class="why">${esc(q.w[a])}</p></div>`:''}<div><h3>Solution: ${L[q.k]}</h3><ol>${q.sol.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div>${a===q.k?'':strat(q.type)}</div></article>`}
+ <div class="opts">${q.o.map((o,i)=>`<div class="opt box ${i===q.k?'ok':i===a?'no':''}"><i>${L[i]}</i><span>${esc(nice(o))}</span></div>`).join('')}</div>
+ <div class="sol"><p class="ansl">Correct answer: <b>${esc(nice(q.o[q.k]))}</b> (Option ${L[q.k]})</p>${a!=null&&a!==q.k?`<div><h3>Why ${L[a]} is wrong</h3><p class="why">${esc(nice(q.w[a]))}</p></div>`:''}
+ <div class="walk"><h3>Step-by-step solution</h3>${q.tr?`<p>The trick: <b>${esc(nice(q.tr))}</b></p>`:''}${q.sol.map(([t,ls],i)=>`<div class="step"><h4>Step ${i+1}: ${esc(nice(t))}</h4>${ls.map(l=>`<p>${esc(nice(l))}</p>`).join('')}</div>`).join('')}<p class="ansl">Answer: <b>${esc(nice(q.o[q.k]))}</b> <span class="tick" aria-hidden="true">✓</span></p>${q.src?`<p class="small"><a href="${esc(q.src)}">Source</a></p>`:''}</div>${a===q.k?'':strat(q.type)}</div></article>`}
 
 function result(h){clear();view='result';inExam=false;const p=P[h.p],all=ids(p),g=grade(p,h.ans),att=g.r+g.w;let f=g.w?'no':g.s?'sk':'all';
  const secs=p.secs.map(s=>{const r=s.ids.filter(i=>h.ans[i]===QS[i].k).length,t=s.ids.reduce((a,i)=>a+(h.t[i]||0),0);return{n:s.name,r,c:s.ids.length,t}});
@@ -190,7 +193,7 @@ function result(h){clear();view='result';inExam=false;const p=P[h.p],all=ids(p),
 function drill(){clear();view='drill';let list=get('miss',[]).filter(i=>QS[i]);let n=0,a=null;
  const draw=()=>{if(n>=list.length){const m=get('miss',[]).length;app.innerHTML=`<div class="stack"><h1>Practice done</h1><p>${m?m+' still to fix.':'No mistakes left.'}</p><div><button class="pri" id="back">All papers</button></div></div>`;document.getElementById('back').onclick=home;return}
   const q=QS[list[n]];
-  app.innerHTML=`<div class="stack"><div class="row sp"><button id="back">All papers</button><span class="mono soft">${n+1} of ${list.length}</span></div>${a==null?`<div class="tight" style="gap:18px"><div class="row"><span class="chip">${T[q.type].name}</span></div>${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div></div>`:rev(q,a)+`<div><button class="pri" id="next">Next</button></div>`}</div>`;
+  app.innerHTML=`<div class="stack"><div class="row sp"><button id="back">All papers</button><span class="mono soft">${n+1} of ${list.length}</span></div>${a==null?`<div class="tight" style="gap:18px"><div class="row"><span class="chip">${T[q.type].name}</span></div>${q.g?`<div class="ctx">${esc(META.groups[q.g])}</div>`:''}<div class="q">${qh(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><i>${L[i]}</i><span>${esc(nice(o))}</span></button>`).join('')}</div></div>`:rev(q,a)+`<div><button class="pri" id="next">Next</button></div>`}</div>`;
   document.getElementById('back').onclick=home;
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{a=+b.dataset.o;if(a===q.k)saveMiss(get('miss',[]).filter(i=>i!==q.id));draw()});
   if(a!=null)document.getElementById('next').onclick=()=>{n++;a=null;draw();scrollTo(0,0)}};draw()}
